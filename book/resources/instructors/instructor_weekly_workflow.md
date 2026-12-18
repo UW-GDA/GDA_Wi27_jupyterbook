@@ -3,12 +3,19 @@
 ## Prepare solutions notebook
 * Master notebook with all code, markdown
 * Use a '*_solutions.ipynb' filename
+* Lives in the solutions repository, e.g., `modules/02_NumPy_Pandas_Matplotlib/02_lab_solutions.ipynb`. This is the only copy of the lab that is edited by hand.
+* Add cell tags to mark what students should not see (in JupyterLab, cell tags are in the Property Inspector in the right sidebar):
+    * `hide_content`: code is replaced with `# STUDENT CODE HERE`, markdown with `**STUDENT WRITTEN RESPONSE HERE**`
+    * `hide_output`: the stored output of a code cell is removed. Leave this tag off to show students the expected output of a hidden cell.
+    * `remove_cell`: the cell is left out of the student notebook entirely
 
 ## Prepare student notebook
-* Manually duplicate the solutions notebook and rename, removing '_solutions'
-* Delete desired code or output
-
-*Note: More sophisticated approaches can use tags to programatically remove code*
+* The student notebook is generated from the solutions notebook with `create_student_version_from_solutions.py`, in the root of the solutions repository. Don't edit the student notebook by hand: fix the solutions notebook and run the script again.
+* With the solutions repository and this Jupyter Book repository cloned next to each other, from the solutions repository:
+    * `python create_student_version_from_solutions.py 02` updates `02_lab_PREVIEW.ipynb` in the Jupyter Book
+    * `python create_student_version_from_solutions.py 02 --template ../02_Python_Core_Packages` also writes `02_lab.ipynb` and the example images it shows to a clone of the starter code repository (see below)
+    * `python create_student_version_from_solutions.py all --check` lists the student notebooks that are out of date, without writing anything
+* Commit and push the updated preview in the Jupyter Book
 
 ## Prepare a new "starter code" repository in the GDA organization
 1. Click green "New" button to create new repo
@@ -19,7 +26,7 @@
     * Add .gitignore for Python
 1. Go to Settings and select checkbox for "Template repository"
 1. Clone the repo to local or Jupyterhub (wherever student notebook was prepared)
-1. Add the student notebook(s), sample data, and any other relevant files
+1. Add the student notebook(s) with the `--template` option described above, then add sample data and any other relevant files
     1. git add, commit, push
 1. Optional: update README.md with relevant instructions
 
