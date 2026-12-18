@@ -16,6 +16,9 @@
     * `python create_student_version_from_solutions.py 02 --template ../02_Python_Core_Packages` also writes `02_lab.ipynb` and the example images it shows to a clone of the starter code repository (see below)
     * `python create_student_version_from_solutions.py all --check` lists the student notebooks that are out of date, without writing anything
 * Commit and push the updated preview in the Jupyter Book
+* `./publish_labs.sh 02` (also in the solutions repository) does all of the above in one step: it regenerates the student notebook, then commits and pushes the preview in the Jupyter Book and the notebook in the starter code repository
+    * The "Publish labs" Github Action in the solutions repository runs this script on every push to `main` that changes a lab, so in practice pushing the solutions notebook is enough. It needs a repository secret named `PUBLISH_TOKEN`: a fine-grained personal access token with read and write access to the contents of the Jupyter Book and starter code repositories.
+    * Work on a branch until a lab is ready: everything pushed to `main` is published
 
 ## Prepare a new "starter code" repository in the GDA organization
 1. Click green "New" button to create new repo
@@ -36,7 +39,8 @@ See "Assignment distribution" in the [initial setup](instructor_initial_setup.md
 1. Make sure the roster is up to date, and that new students have been invited to the organization
 1. Check what will be created: `python distribute_lab.py create 02_Python_Core_Packages roster.csv --dry-run`
 1. Create the repositories: `python distribute_lab.py create 02_Python_Core_Packages roster.csv`
-    * For each student, this creates a private repository `02_Python_Core_Packages-username` from the starter code, gives the student write access, and adds a `feedback` branch that marks the starting point of the assignment
+    * For each student, this creates a private repository `02_Python_Core_Packages-username` from the starter code, gives the student write access, adds a `feedback` branch that marks the starting point of the assignment, and opens a "Feedback" pull request
+    * The Feedback pull request compares the student's work (default branch) to the starting point (`feedback` branch), and updates every time the student pushes. To open it in a new repository, the script first adds a "Start of assignment" commit that changes no files.
     * Private, so students can't see each other's answers before the deadline
     * Students who have not yet accepted the invitation to join the organization get a separate email invitation to their repository
 1. The command can be run again at any time (e.g., for a student who adds the course late). Existing repositories are left alone.
@@ -91,9 +95,9 @@ During class:
     * If not, send message on Slack
 
 ### Github
-* After the deadline, open a "Feedback" pull request in every student repository:
+* Every student repository already has a "Feedback" pull request, opened when the repository was created
+* If one is missing (e.g., the create command was interrupted), this opens it in every repository that does not have one:
     * `python distribute_lab.py feedback 02_Python_Core_Packages roster.csv`
-    * This compares the student's work (default branch) to the starting point of the assignment (`feedback` branch). Repositories where the student has not pushed anything yet are skipped, so run the command again for late submissions.
 * To do the same by hand for a single repository:
     * If feedback branch does not exist:
         * Click on "commits" header

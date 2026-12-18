@@ -61,7 +61,7 @@ These will have different priveleges, and can be selectively assigned to repos i
 ## Assignment distribution
 *Note: Through 2026 we used Github Classroom for this. Github retired Github Classroom on August 28, 2026.*
 
-Each week, every student gets a private copy of a "starter code" repository in the Github Organization, named with their username appended (e.g., `02_Python_Core_Packages-username`). The script [`distribute_lab.py`](https://github.com/UW-GDA/GDA_Wi27_jupyterbook/blob/main/book/resources/instructors/distribute_lab.py) creates these repositories, and later opens the "Feedback" pull requests used for grading. See the [weekly workflow](instructor_weekly_workflow.md) for how it is used each week.
+Each week, every student gets a private copy of a "starter code" repository in the Github Organization, named with their username appended (e.g., `02_Python_Core_Packages-username`). The script [`distribute_lab.py`](https://github.com/UW-GDA/GDA_Wi27_jupyterbook/blob/main/book/resources/instructors/distribute_lab.py) creates these repositories, along with the "Feedback" pull requests used for grading. See the [weekly workflow](instructor_weekly_workflow.md) for how it is used each week.
 
 1. Install the [Github CLI](https://cli.github.com) on your own computer and log in with `gh auth login`, using an account that is an owner of the Github Organization
     * TAs who will run the script need to be added as owners of the Github Organization

@@ -6,10 +6,12 @@ For each student in a roster this script can:
   invite    invite the student to join the organization (and, with --team,
             a team in it, such as the student team that can read the solutions)
   create    create a private copy of a "starter code" template repository, named
-            <template>-<username>, give the student write access to it, and add
-            a `feedback` branch that marks the starting point of the assignment
-  feedback  open a "Feedback" pull request in each student repository, comparing
-            the student's work to the starting point, for review with ReviewNB
+            <template>-<username>, give the student write access to it, add a
+            `feedback` branch that marks the starting point of the assignment, and
+            open a "Feedback" pull request that compares the student's work to
+            that starting point, for review with ReviewNB
+  feedback  open the "Feedback" pull request in any student repository that does
+            not have one yet (for example, after an interrupted create)
 
 Requirements: Python 3.9+ and the GitHub CLI (https://cli.github.com), logged in
 (`gh auth login`) as an owner of the organization.
@@ -86,8 +88,12 @@ class GitHub:
     def __init__(self, dry_run=False):
         self.dry_run = dry_run
 
-    def _run(self, args):
-        return subprocess.run(["gh", *args], capture_output=True, text=True)
+    def _run(self, args, body=None):
+        if body is not None:
+            # send the request body as JSON on standard input
+            args = [*args, "--input", "-"]
+        return subprocess.run(["gh", *args], capture_output=True, text=True,
+                              input=None if body is None else json.dumps(body))
 
     def get(self, endpoint):
         """GET an API endpoint. Returns parsed JSON, or None if it does not exist."""
@@ -98,17 +104,23 @@ class GitHub:
             sys.exit(f"gh api {endpoint} failed:\n{result.stderr.strip()}")
         return json.loads(result.stdout) if result.stdout.strip() else {}
 
-    def change(self, description, args):
-        """Run a command that changes something on GitHub (or print it for --dry-run)."""
+    def change(self, description, args, body=None):
+        """Run a command that changes something on GitHub (or print it for --dry-run).
+
+        Returns the parsed JSON reply ({} if there is none), or None on failure.
+        """
         if self.dry_run:
             print(f"    would {description}: gh {' '.join(args)}")
-            return True
-        result = self._run(args)
+            return {}
+        result = self._run(args, body)
         if result.returncode != 0:
             print(f"    FAILED to {description}:\n      {result.stderr.strip()}", file=sys.stderr)
-            return False
+            return None
         print(f"    {description}: done")
-        return True
+        try:
+            return json.loads(result.stdout) if result.stdout.strip() else {}
+        except json.JSONDecodeError:
+            return {}
 
 
 def invite(gh, org, usernames, team=None):
@@ -154,11 +166,11 @@ def create(gh, org, template, usernames, feedback_branch):
         print(f"{repo}")
 
         if gh.get(f"repos/{repo}") is None:
-            ok = gh.change(
+            created = gh.change(
                 "create private repository from template",
                 ["repo", "create", repo, "--private", "--template", f"{org}/{template}"],
             )
-            if not ok:
+            if created is None:
                 continue
         else:
             print("    repository already exists")
@@ -169,57 +181,87 @@ def create(gh, org, template, usernames, feedback_branch):
         )
 
         if gh.dry_run:
-            print(f"    would add a {feedback_branch} branch at the first commit")
+            print(f"    would add a {feedback_branch} branch at the first commit "
+                  "and open the Feedback pull request")
             continue
         if gh.get(f"repos/{repo}/git/ref/heads/{feedback_branch}") is not None:
             print(f"    {feedback_branch} branch already exists")
-            continue
-        branch, sha = wait_for_default_branch(gh, repo)
-        if sha is None:
-            print("    FAILED: the new repository has no commits yet; run this command again", file=sys.stderr)
-            continue
-        gh.change(
-            f"add {feedback_branch} branch at the starting point of the assignment",
-            ["api", "-X", "POST", f"repos/{repo}/git/refs",
-             "-f", f"ref=refs/heads/{feedback_branch}", "-f", f"sha={sha}"],
-        )
+        else:
+            branch, sha = wait_for_default_branch(gh, repo)
+            if sha is None:
+                print("    FAILED: the new repository has no commits yet; run this command again",
+                      file=sys.stderr)
+                continue
+            added = gh.change(
+                f"add {feedback_branch} branch at the starting point of the assignment",
+                ["api", "-X", "POST", f"repos/{repo}/git/refs",
+                 "-f", f"ref=refs/heads/{feedback_branch}", "-f", f"sha={sha}"],
+            )
+            if added is None:
+                continue
+        open_feedback_pull_request(gh, repo, feedback_branch)
+
+
+def open_feedback_pull_request(gh, repo, feedback_branch):
+    """Open the Feedback pull request of a student repository, unless it exists.
+
+    GitHub only opens a pull request between two branches that differ. A new
+    repository has nothing to compare yet, so a commit that changes no files is
+    added to the default branch first.
+    """
+    info = gh.get(f"repos/{repo}")
+    if info is None:
+        print("    repository not found: run the create command first")
+        return
+    head = info["default_branch"]
+
+    if gh.get(f"repos/{repo}/git/ref/heads/{feedback_branch}") is None:
+        print(f"    no {feedback_branch} branch: run the create command first")
+        return
+
+    pulls = gh.get(f"repos/{repo}/pulls?state=all&base={feedback_branch}")
+    if pulls:
+        print(f"    feedback pull request already exists: {pulls[0]['html_url']}")
+        return
+
+    comparison = gh.get(f"repos/{repo}/compare/{feedback_branch}...{head}")
+    if not comparison or comparison.get("ahead_by", 0) == 0:
+        if gh.dry_run:
+            print(f"    would add a commit without file changes to {head}")
+        else:
+            tip = gh.get(f"repos/{repo}/git/ref/heads/{head}")["object"]["sha"]
+            tree = gh.get(f"repos/{repo}/git/commits/{tip}")["tree"]["sha"]
+            commit = gh.change(
+                "create a commit without file changes",
+                ["api", "-X", "POST", f"repos/{repo}/git/commits"],
+                body={"message": "Start of assignment", "tree": tree, "parents": [tip]},
+            )
+            if not commit or "sha" not in commit:
+                return
+            moved = gh.change(
+                f"add it to {head}",
+                ["api", "-X", "PATCH", f"repos/{repo}/git/refs/heads/{head}",
+                 "-f", f"sha={commit['sha']}"],
+            )
+            if moved is None:
+                return
+
+    gh.change(
+        "open Feedback pull request",
+        ["api", "-X", "POST", f"repos/{repo}/pulls",
+         "-f", "title=Feedback",
+         "-f", f"head={head}",
+         "-f", f"base={feedback_branch}",
+         "-f", "body=This pull request shows everything you change from the start of the "
+               "assignment. Your instructor will leave comments and feedback here. "
+               "Merge it when you have reviewed the feedback."],
+    )
 
 
 def feedback(gh, org, template, usernames, feedback_branch):
     for user in usernames:
-        repo = f"{org}/{template}-{user}"
-        print(f"{repo}")
-
-        info = gh.get(f"repos/{repo}")
-        if info is None:
-            print("    repository not found: run the create command first")
-            continue
-        head = info["default_branch"]
-
-        if gh.get(f"repos/{repo}/git/ref/heads/{feedback_branch}") is None:
-            print(f"    no {feedback_branch} branch: run the create command first")
-            continue
-
-        pulls = gh.get(f"repos/{repo}/pulls?state=all&base={feedback_branch}")
-        if pulls:
-            print(f"    feedback pull request already exists: {pulls[0]['html_url']}")
-            continue
-
-        comparison = gh.get(f"repos/{repo}/compare/{feedback_branch}...{head}")
-        if not comparison or comparison.get("ahead_by", 0) == 0:
-            print("    no new commits from the student yet")
-            continue
-
-        gh.change(
-            "open Feedback pull request",
-            ["api", "-X", "POST", f"repos/{repo}/pulls",
-             "-f", "title=Feedback",
-             "-f", f"head={head}",
-             "-f", f"base={feedback_branch}",
-             "-f", "body=This pull request shows everything you changed since the start of the "
-                   "assignment. Your instructor will leave comments and feedback here. "
-                   "Merge it when you have reviewed the feedback."],
-        )
+        print(f"{org}/{template}-{user}")
+        open_feedback_pull_request(gh, f"{org}/{template}-{user}", feedback_branch)
 
 
 def main():
