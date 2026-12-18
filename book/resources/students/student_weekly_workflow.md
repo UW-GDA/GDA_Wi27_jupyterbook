@@ -1,12 +1,11 @@
 # Student weekly workflow
 
-## Accepting Assignments
+## Getting Assignments
 1. Join the new Slack channel for the lab
-1. Click on the link to the Github Classroom assignment
-1. Accept the assignment invitation
-1. Wait for progress bars to complete (should take a few seconds, refresh)
-    * It is possible this may hang for a few minutes.  If it is taking longer, post on Slack so we can figure out if it is isolated or others are also experiencing issues.
-1. Click on the resulting link to go to your assignment repository (now has your github username appeneded)
+1. Go to the [UW-GDA organization](https://github.com/UW-GDA) on Github (make sure you are logged in) and find your assignment repository
+    * A private repository is created for you each week. It has the name of the lab with your github username appended (for example, `02_Python_Core_Packages-username`)
+    * If you don't see your repository, check that you accepted the invitation to join the UW-GDA organization (see [initial setup](student_initial_setup.md)), then post on Slack
+1. Click on your assignment repository
 1. Click the big green Code button and copy the default https URL (something like `https://github.com/UW-GDA/03_numpy_pandas_matplotlib-dshean.git`)
 1. On the course Jupyterhub, open a new terminal
 1. If you haven't already, I recommend you create a directory called labs (`mkdir labs`) and `cd labs`

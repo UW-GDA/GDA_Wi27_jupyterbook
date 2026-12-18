@@ -1,7 +1,7 @@
 # Final presentation and repository rubrics
 
 ## Presentation rubric (20 pts)
-*Project presentations will be held during the final exam period, Wednesday, March 18th, 2026 from 2-4:30pm 
+*Project presentations will be held during the final exam period (date and time TBD) 
 in the eScience seminar room on the 6th floor of the Physics/Astronomy Tower.*
 
 ### Problem / Background / Context [3 points]
@@ -32,7 +32,7 @@ in the eScience seminar room on the 6th floor of the Physics/Astronomy Tower.*
 * Did the group seem knowledgeable on their topic?
 
 ## Project repo rubric (40 pts)
-*Repositories are due Wednesday, March 18th, 2026 at 2:00pm.* 
+*Repository due date TBD.* 
 
 ### Background / Problem Statement [5 points]	
 * Is there enough information in the README/notebooks to understand the problem, background, and what the team is attempting to do in the notebooks?

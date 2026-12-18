@@ -22,22 +22,17 @@
 1. Add the student notebook(s), sample data, and any other relevant files
     1. git add, commit, push
 1. Optional: update README.md with relevant instructions
-1. On Github, create a new feedback branch
-    * *Note as of March 2020, Github Classroom now has an option to do this when creating assignment*
 
-## Prepare Github Classroom assignment:
-**Note: Some time in January 2024, Github will change how classroom assignments work. Check the blog post [here](https://github.blog/changelog/2023-12-08-upcoming-changes-to-assignment-repositories-and-starter-code-in-github-classroom/). Stay tuned for notes on our new workflow.**
-1. Go to https://classroom.github.com/classrooms/ and select the appropriate class
-1. New Individual Assignment
-1. Provide a name that is consistent with above: 02_Python_Core_Packages
-1. Private (otherwise, students can see each other's answers before deadline)
-1. Add starter code
-    * Copy/paste the starter code repo name "02_Python_Core_Packages", then select
-    * Select "Import starter code using source importer" (haven't tried template option)
-1. Don't select deadline (set this on Canvas)
-1. Don't Grant admin repo access
-1. Check "Enable feedback pull requests"
-    * This will create `feedback` branch and automatically open a PR that can be used to comment on their submitted files
+## Create the student assignment repositories
+See "Assignment distribution" in the [initial setup](instructor_initial_setup.md) for the one-time setup of the `distribute_lab.py` script and the roster.
+
+1. Make sure the roster is up to date, and that new students have been invited to the organization
+1. Check what will be created: `python distribute_lab.py create 02_Python_Core_Packages roster.csv --dry-run`
+1. Create the repositories: `python distribute_lab.py create 02_Python_Core_Packages roster.csv`
+    * For each student, this creates a private repository `02_Python_Core_Packages-username` from the starter code, gives the student write access, and adds a `feedback` branch that marks the starting point of the assignment
+    * Private, so students can't see each other's answers before the deadline
+    * Students who have not yet accepted the invitation to join the organization get a separate email invitation to their repository
+1. The command can be run again at any time (e.g., for a student who adds the course late). Existing repositories are left alone.
 
 ## Create Canvas assignment
 #### First Week
@@ -46,19 +41,19 @@
 * Due: midnight on the following Friday
 * Points: 20
 * More Options:
-> Accept the github assignment here: [insert assignment invitation url]. When completed, submit the url to your repo here on canvas.
+> Find your assignment repository (`02_Python_Core_Packages-username`) in the UW-GDA organization: https://github.com/UW-GDA. When completed, submit the url to your repo here on canvas.
     * Submission Type: Online, Website URL
 * Save and Publish
 
 #### Subsequent Weeks
 * Duplicate previous assignment
     * Update Name
-    * Update Assignment url
+    * Update assignment repository name
     * Update Due Date
 
 ## Post to Slack
 * Create new channel: 02_Python_Core_Packages
-* Post link to Github Classroom assignment
+* Let students know their assignment repositories are ready in the Github Organization
 * Post link to Canvas assignment for submission
 
 #### Optional: Updating assignment repo
@@ -71,8 +66,7 @@
 ## Teach it!
 During class:  
 * Open slack channel
-* Follow Github Classroom Assignment link
-* Click "Accept this assignment"
+* Go to the Github Organization and open your assignment repository
 * Open terminal on Jupyterhub, cd to `~/labs` subdirectory
 * `git clone [assignment_url]`
 * From file browser, open the relevant notebook(s)
@@ -90,8 +84,10 @@ During class:
     * If not, send message on Slack
 
 ### Github
-** Note: This is no longer necessary if using the Github Classroom "Enable feedback pull requests" option **
-* Github Pull Request workflow:
+* After the deadline, open a "Feedback" pull request in every student repository:
+    * `python distribute_lab.py feedback 02_Python_Core_Packages roster.csv`
+    * This compares the student's work (default branch) to the starting point of the assignment (`feedback` branch). Repositories where the student has not pushed anything yet are skipped, so run the command again for late submissions.
+* To do the same by hand for a single repository:
     * If feedback branch does not exist:
         * Click on "commits" header
         * Find the last instructor commit (before students modified), click on the `<>` icon next to the github hash (e.g., "f2aca22") to browse files at that commit

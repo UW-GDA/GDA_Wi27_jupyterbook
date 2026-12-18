@@ -1,11 +1,11 @@
-# Github and Github Classroom Notes
+# Github Notes
 UW Geospatial Data Analysis  
 CEE467/CEWA567  
 David Shean  
 
 These are a set of loosely organized notes, tips, tricks and gotchas for git and Github resources used during the course.  Additional notes on initial setup and weekly workflow for students and instructors can be found in the Resources.
 
-There are many good resources on git and Github on the web.  See the [01_Shell_Github](../modeules/01_Shell_Github) reading assignment and demo.  
+There are many good resources on git and Github on the web.  See the [01_Shell_Github](../modules/01_Github_Python/01_prep.md) reading assignment and demo.  
 
 Additional UW eScience Hackweek resources on initial Github setup and navigation: 
 * https://snowex-hackweek.github.io/website/preliminary/github.html
@@ -82,14 +82,14 @@ git checkout -d newbranch
 ```
 
 ## Jupyterbook
-There is a rendered version of the Jupyterbook on the course website: https://uwgda-jupyterbook.readthedocs.io. These html pages are automatically generated from the content (mostly markdown files and Jupyter notebooks) in a Github repository: https://github.com/UW-GDA/jupyterbook. The notebooks can be explored interactively, but you will need a local copy on the hub.
+There is a rendered version of the Jupyterbook on the course website: https://gda-wi27-jupyterbook.readthedocs.io. These html pages are automatically generated from the content (mostly markdown files and Jupyter notebooks) in a Github repository: https://github.com/UW-GDA/jupyterbook. The notebooks can be explored interactively, but you will need a local copy on the hub.
 
 On the course Jupyterhub, open a new Terminal and run the following from your home directory:
 `cd ~; git clone https://github.com/UW-GDA/jupyterbook.git`
 
 This will create a new directory `/home/jovyan/jupyterbook` and download all of the latest course material. From the File Browser, you can navigate to `jupyterbook/book/modules/` and then open the notebooks for the lecture/demo to follow along interactively running the same commands.
 
-Note that there is also a copy of the exercises notebooks in each of these module subdirectories. Please don't use them! Work on the exercises notebooks from the Github Classroom assignment repository that you cloned.
+Note that there is also a copy of the exercises notebooks in each of these module subdirectories. Please don't use them! Work on the exercises notebooks from your own assignment repository that you cloned.
 
 ### Pulling latest version of the Jupyterbook
 The content of the book will be updated throughout the quarter, including the interactive demo notebooks. To pull the latest versions to your cloned repo on the Jupyterhub:
@@ -145,11 +145,11 @@ Settings -> Options (left menu) -> Danger Zone -> Make public
 
 To check public visibility, you can always sign out of Github and navigate the GDA org https://github.com/UW-GDA/ to see the public repos.
 
-## Github Classroom Notes
-See the instructor resources on the weekly Github Classroom workflow for assignment distribution.
+## Assignment Distribution Notes
+See the instructor resources on the weekly workflow for assignment distribution.
 
-### Issues accepting assignments
-In both 2019 and 2020, during one week, the students went to accept their assignment, and the progress bar froze. Worked for a few students, then majority of class can't get the assignment. Panic ensues.
+### Issues getting assignments
+In both 2019 and 2020 (when we used Github Classroom), during one week, the students went to accept their assignment, and the progress bar froze. Worked for a few students, then majority of class can't get the assignment. Panic ensues.
 Can make starter code visible to the student team, then show them how to Fork
 In dire circumstances, just post the notebook on Slack channel
 A good teaching moment.

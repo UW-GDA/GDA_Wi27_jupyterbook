@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Distribute lab assignment repositories to students in a GitHub organization.
+
+For each student in a roster this script can:
+
+  invite    invite the student to join the organization (and, with --team,
+            a team in it, such as the student team that can read the solutions)
+  create    create a private copy of a "starter code" template repository, named
+            <template>-<username>, give the student write access to it, and add
+            a `feedback` branch that marks the starting point of the assignment
+  feedback  open a "Feedback" pull request in each student repository, comparing
+            the student's work to the starting point, for review with ReviewNB
+
+Requirements: Python 3.9+ and the GitHub CLI (https://cli.github.com), logged in
+(`gh auth login`) as an owner of the organization.
+
+The roster is a CSV file with one row per student and a column of GitHub usernames
+(for example, the responses exported from the background questionnaire), or a plain
+text file with one username per line. Keep the roster out of public repositories.
+
+Examples:
+
+  python distribute_lab.py invite roster.csv --team w2027_students
+  python distribute_lab.py create 02_Python_Core_Packages roster.csv
+  python distribute_lab.py feedback 02_Python_Core_Packages roster.csv
+
+Add --dry-run to any command to print what would be done without changing anything.
+Every command is safe to run again: steps that are already done are skipped.
+"""
+
+import argparse
+import csv
+import json
+import re
+import subprocess
+import sys
+import time
+
+USERNAME_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
+
+
+def read_roster(path, column=None):
+    """Return the list of GitHub usernames in a CSV or plain text roster."""
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        rows = [row for row in csv.reader(f) if any(cell.strip() for cell in row)]
+    if not rows:
+        sys.exit(f"{path} is empty")
+
+    header = [cell.strip() for cell in rows[0]]
+    if column is not None:
+        matches = [i for i, name in enumerate(header) if name == column]
+        if not matches:
+            sys.exit(f'No column named "{column}" in {path}. Columns: {header}')
+        index, values = matches[0], rows[1:]
+    else:
+        matches = [i for i, name in enumerate(header) if "github" in name.lower()]
+        if len(matches) == 1:
+            index, values = matches[0], rows[1:]
+        elif len(matches) > 1:
+            sys.exit(f"More than one column mentions GitHub in {path}: use --column to pick one")
+        elif len(header) == 1:
+            # plain list of usernames, no header
+            index, values = 0, rows
+        else:
+            sys.exit(f"Could not find a GitHub username column in {path}: use --column")
+
+    usernames, seen = [], set()
+    for row in values:
+        raw = row[index].strip() if index < len(row) else ""
+        if not raw:
+            continue
+        # accept "@name" and "https://github.com/name" as well as "name"
+        name = raw.rstrip("/").split("/")[-1].lstrip("@").strip()
+        if not USERNAME_RE.match(name):
+            print(f'  skipping "{raw}": not a valid GitHub username', file=sys.stderr)
+            continue
+        if name.lower() not in seen:
+            seen.add(name.lower())
+            usernames.append(name)
+    return usernames
+
+
+class GitHub:
+    """Minimal wrapper around the `gh` command line tool."""
+
+    def __init__(self, dry_run=False):
+        self.dry_run = dry_run
+
+    def _run(self, args):
+        return subprocess.run(["gh", *args], capture_output=True, text=True)
+
+    def get(self, endpoint):
+        """GET an API endpoint. Returns parsed JSON, or None if it does not exist."""
+        result = self._run(["api", endpoint])
+        if result.returncode != 0:
+            if "404" in result.stderr or "Not Found" in result.stderr:
+                return None
+            sys.exit(f"gh api {endpoint} failed:\n{result.stderr.strip()}")
+        return json.loads(result.stdout) if result.stdout.strip() else {}
+
+    def change(self, description, args):
+        """Run a command that changes something on GitHub (or print it for --dry-run)."""
+        if self.dry_run:
+            print(f"    would {description}: gh {' '.join(args)}")
+            return True
+        result = self._run(args)
+        if result.returncode != 0:
+            print(f"    FAILED to {description}:\n      {result.stderr.strip()}", file=sys.stderr)
+            return False
+        print(f"    {description}: done")
+        return True
+
+
+def invite(gh, org, usernames, team=None):
+    if team is not None and gh.get(f"orgs/{org}/teams/{team}") is None:
+        sys.exit(f"Team {team} not found in {org}: create it first, or check the spelling")
+    for user in usernames:
+        print(f"{user}")
+        if team is None:
+            # invites the student to the organization
+            endpoint, target = f"orgs/{org}/memberships/{user}", org
+        else:
+            # adds the student to the team, inviting them to the organization if needed
+            endpoint, target = f"orgs/{org}/teams/{team}/memberships/{user}", f"{org}/{team}"
+        membership = gh.get(endpoint)
+        if membership is not None:
+            print(f"    already {membership.get('state', 'a member')} in {target}")
+            continue
+        gh.change(f"invite {user} to {target}", ["api", "-X", "PUT", endpoint, "-f", "role=member"])
+
+
+def wait_for_default_branch(gh, repo, timeout=90):
+    """A repository made from a template is filled in a few seconds after it is created."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        info = gh.get(f"repos/{repo}")
+        if info:
+            ref = gh.get(f"repos/{repo}/git/ref/heads/{info['default_branch']}")
+            if ref:
+                return info["default_branch"], ref["object"]["sha"]
+        time.sleep(3)
+    return None, None
+
+
+def create(gh, org, template, usernames, feedback_branch):
+    template_info = gh.get(f"repos/{org}/{template}")
+    if template_info is None:
+        sys.exit(f"Starter code repository {org}/{template} not found")
+    if not template_info.get("is_template"):
+        sys.exit(f'{org}/{template} is not a template: check "Template repository" in its Settings')
+
+    for user in usernames:
+        repo = f"{org}/{template}-{user}"
+        print(f"{repo}")
+
+        if gh.get(f"repos/{repo}") is None:
+            ok = gh.change(
+                "create private repository from template",
+                ["repo", "create", repo, "--private", "--template", f"{org}/{template}"],
+            )
+            if not ok:
+                continue
+        else:
+            print("    repository already exists")
+
+        gh.change(
+            f"give {user} write access",
+            ["api", "-X", "PUT", f"repos/{repo}/collaborators/{user}", "-f", "permission=push"],
+        )
+
+        if gh.dry_run:
+            print(f"    would add a {feedback_branch} branch at the first commit")
+            continue
+        if gh.get(f"repos/{repo}/git/ref/heads/{feedback_branch}") is not None:
+            print(f"    {feedback_branch} branch already exists")
+            continue
+        branch, sha = wait_for_default_branch(gh, repo)
+        if sha is None:
+            print("    FAILED: the new repository has no commits yet; run this command again", file=sys.stderr)
+            continue
+        gh.change(
+            f"add {feedback_branch} branch at the starting point of the assignment",
+            ["api", "-X", "POST", f"repos/{repo}/git/refs",
+             "-f", f"ref=refs/heads/{feedback_branch}", "-f", f"sha={sha}"],
+        )
+
+
+def feedback(gh, org, template, usernames, feedback_branch):
+    for user in usernames:
+        repo = f"{org}/{template}-{user}"
+        print(f"{repo}")
+
+        info = gh.get(f"repos/{repo}")
+        if info is None:
+            print("    repository not found: run the create command first")
+            continue
+        head = info["default_branch"]
+
+        if gh.get(f"repos/{repo}/git/ref/heads/{feedback_branch}") is None:
+            print(f"    no {feedback_branch} branch: run the create command first")
+            continue
+
+        pulls = gh.get(f"repos/{repo}/pulls?state=all&base={feedback_branch}")
+        if pulls:
+            print(f"    feedback pull request already exists: {pulls[0]['html_url']}")
+            continue
+
+        comparison = gh.get(f"repos/{repo}/compare/{feedback_branch}...{head}")
+        if not comparison or comparison.get("ahead_by", 0) == 0:
+            print("    no new commits from the student yet")
+            continue
+
+        gh.change(
+            "open Feedback pull request",
+            ["api", "-X", "POST", f"repos/{repo}/pulls",
+             "-f", "title=Feedback",
+             "-f", f"head={head}",
+             "-f", f"base={feedback_branch}",
+             "-f", "body=This pull request shows everything you changed since the start of the "
+                   "assignment. Your instructor will leave comments and feedback here. "
+                   "Merge it when you have reviewed the feedback."],
+        )
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--org", default="UW-GDA", help="GitHub organization (default: UW-GDA)")
+    common.add_argument("--column", help="name of the roster column that holds GitHub usernames")
+    common.add_argument("--dry-run", action="store_true", help="print what would be done, change nothing")
+    with_branch = argparse.ArgumentParser(add_help=False)
+    with_branch.add_argument("--feedback-branch", default="feedback", help="name of the feedback branch")
+
+    sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("invite", parents=[common], help="invite students to the organization")
+    p.add_argument("roster")
+    p.add_argument("--team", help="slug of a team to add the students to, e.g. w2027_students")
+    p = sub.add_parser("create", parents=[common, with_branch], help="create a repository for each student")
+    p.add_argument("template", help="name of the starter code (template) repository")
+    p.add_argument("roster")
+    p = sub.add_parser("feedback", parents=[common, with_branch], help="open Feedback pull requests")
+    p.add_argument("template", help="name of the starter code (template) repository")
+    p.add_argument("roster")
+    args = parser.parse_args()
+
+    usernames = read_roster(args.roster, args.column)
+    print(f"{len(usernames)} students in {args.roster}")
+    gh = GitHub(dry_run=args.dry_run)
+
+    if args.command == "invite":
+        invite(gh, args.org, usernames, args.team)
+    elif args.command == "create":
+        create(gh, args.org, args.template, usernames, args.feedback_branch)
+    elif args.command == "feedback":
+        feedback(gh, args.org, args.template, usernames, args.feedback_branch)
+
+
+if __name__ == "__main__":
+    main()

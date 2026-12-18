@@ -156,3 +156,10 @@ dmypy.json
 cython_debug/
 
 # End of https://www.toptal.com/developers/gitignore/api/python,jupyternotebooks
+
+# Unzipped by 05_demo.ipynb
+book/modules/05_Vector2/data/RGIv7_latest_02_WesternCanadaUS.geojson
+
+# Student rosters used with distribute_lab.py
+roster*.csv
+roster*.txt

@@ -44,15 +44,15 @@ The easiest (smartest?) approach may be to compress and archive _everything_ in 
 `cd ~ ; du -sh * ; du -sh .`
 1. If the final line of the output from the above command is >15 GB, I recommend you delete some large files that are no longer needed, especially zip, tif, grib or nc files that can be fetched from the original source the next time you run the notebook.
 1. Run the following command to create a [`tar.gz` archive](https://en.wikipedia.org/wiki/Tar_(computing)) of your home directory:  
-`cd ~ ; tar --exclude='.cache' -czvf gda_w2025_backup.tar.gz .` 
+`cd ~ ; tar --exclude='.cache' -czvf gda_w2027_backup.tar.gz .` 
    * This may take a while depending on volume and number of files
-1. When finished, navigate to the top-level home directory in the Jupyterlab file browser, right-click on the `gda_w2025_backup.tar.gz` file and download to your local computer.
+1. When finished, navigate to the top-level home directory in the Jupyterlab file browser, right-click on the `gda_w2027_backup.tar.gz` file and download to your local computer.
 1. To extract (optional):  
-`tar -xzvf gda_w2025_backup.tar.gz`
+`tar -xzvf gda_w2027_backup.tar.gz`
 
 ### Reproducing the course environment
 
 To be able to run the same code on your local machine, you will need to replicate the environment that we used on the Jupyterhub. Fortunately, this is easy to do!
 
-1. To reproduce locally, you just need to install conda, create the uwgda2025 environment, activate and launch `jupyter lab`: [Conda Notes](./conda.md)
+1. To reproduce locally, you just need to install conda, create the uwgda2027 environment, activate and launch `jupyter lab`: [Conda Notes](../../resources/conda.md)
 1. :tada:

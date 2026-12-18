@@ -6,5 +6,5 @@ build-backend = "setuptools.build_meta"
 name = "pets"
 version = "0.1.0"
 description = "A simple Python package"
-authors = [{ name = "Quinn Brencher", email = "gbrench@uw.edu" }]
+authors = [{ name = "Eric Gagliano", email = "egagli@uw.edu" }]
 dependencies = []  # Add required packages here

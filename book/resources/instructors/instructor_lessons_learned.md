@@ -16,9 +16,9 @@ This work-in-progress list contains a short list of thoughts and tips on various
 * Always a major challenge for new users
 * Keep it simple - just focus on single-user workflow (clone, add, commit, push) 
 
-## Github classroom
-* Simplifies assignment distribution
-* Handles forking behind the scenes, enables simple single-user git/github workflow
+## Assignment distribution
+* Giving each student their own private copy of the starter code enables simple single-user git/github workflow
+* Github Classroom handled this behind the scenes through 2026. After it was retired, a short script does the same thing (see [Initial Setup](instructor_initial_setup.md))
 
 ## Jupyterhub
 * Centralized, indentical environment

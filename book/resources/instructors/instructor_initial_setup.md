@@ -37,9 +37,8 @@ If you don't already have a Github account, create one: https://help.github.com/
 1. Select "My personal account" so you can maintain control over the Organization
 
 #### Invite members
-*Note: students can join the organization when they accept the first assignment*
-1. Students will create accounts and send you their github usernames
-1. Invite them to the organization (from the "People" tab)
+1. Students will create accounts and enter their github usernames in the background questionnaire
+1. Invite them to the organization and the student team with the `invite` command described under "Assignment distribution" below (or one at a time from the "People" tab)
 
 ### Settings
 1. Base permissions -> None
@@ -59,14 +58,22 @@ These will have different priveleges, and can be selectively assigned to repos i
   * admin team with role "Maintain"
   * student team with role "Read"
 
-## Github Classroom
-1. Create new classroom (big green button)
-1. Select your Github Organization
-1. Give the classroom a descriptive name with year "Geospatial Data Analysis WYYYY"
-1. Invite TAs (need to add as owner of Github Organization)
-1. Send invitation to students to join
-1. Skip integration with LMS (Canvas is listed, but UW-IT has not connected)
-1. Upload list of student names, email or github usernames 
+## Assignment distribution
+*Note: Through 2026 we used Github Classroom for this. Github retired Github Classroom on August 28, 2026.*
+
+Each week, every student gets a private copy of a "starter code" repository in the Github Organization, named with their username appended (e.g., `02_Python_Core_Packages-username`). The script [`distribute_lab.py`](https://github.com/UW-GDA/GDA_Wi27_jupyterbook/blob/main/book/resources/instructors/distribute_lab.py) creates these repositories, and later opens the "Feedback" pull requests used for grading. See the [weekly workflow](instructor_weekly_workflow.md) for how it is used each week.
+
+1. Install the [Github CLI](https://cli.github.com) on your own computer and log in with `gh auth login`, using an account that is an owner of the Github Organization
+    * TAs who will run the script need to be added as owners of the Github Organization
+1. Download `distribute_lab.py` (it only needs Python and the Github CLI)
+1. Export the responses to the background questionnaire as a csv file (`roster.csv`). The script finds the column of github usernames by looking for "github" in the column names (or use `--column`).
+    * This file contains student information. Keep it on your computer, and never add it to a public repository.
+1. Invite the students to the organization and the student team:
+    * `python distribute_lab.py invite roster.csv --team wYYYY_students`
+    * Each student receives an email invitation from Github, which they must accept
+1. As students add the course or fix a mistyped username, update `roster.csv` and run the same command again. Students who were already invited are skipped.
+
+Add `--dry-run` to any command to see what it would do without changing anything.
 
 ## Jupyterhub
 See Initial Setup section in general [Jupyter Notes](../jupyter.md)

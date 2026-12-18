@@ -8,7 +8,7 @@ David Shean, Eric Gagliano, Quinn Brencher
 - Make sure you know where to find everything so you can stay on top of your assignments! 
 - Log into the class Jupyterhub and start your server (link pinned to the `#general` channel on slack!)
     - If you're not able to log on, please let us know ASAP
-- Make sure to accept the Github classroom starter assignment (link pinned to `#general` on slack)
+- Make sure to accept the invitation to join the [UW-GDA organization](https://github.com/UW-GDA) on Github (see [initial setup](../../resources/students/student_initial_setup.md))
 
 
 ## Jupyterhub overview
@@ -16,7 +16,7 @@ David Shean, Eric Gagliano, Quinn Brencher
     - start a shell
     - start a notebook
     - storage and persistence
-    - our jupyterhub will be shut down on June 12th, 2026
+    - our jupyterhub will be shut down in June 2027
 - Where is this running??
 
 ## Shell overview
@@ -27,10 +27,10 @@ David Shean, Eric Gagliano, Quinn Brencher
 - `ls -l` - modification timestamps
 
 ## Set up git on Jupyterhub
-- Get a [personal access token](https://gda-wi26-jupyterbook.readthedocs.io/en/latest/resources/github.html#first-time-login) from Github
+- Get a [personal access token](https://gda-wi27-jupyterbook.readthedocs.io/en/latest/resources/github.html#first-time-login) from Github
 - Run the following commands, replacing with your own info
   - `git config --global user.name "George Brencher"`, 
-  - `git config --global user.email "gbrench@uw.edu"`
+  - `git config --global user.email "egagli@uw.edu"`
 - Run the following command. Next time you enter your credentials (use the Github token as your password!), they will be saved.
   - `git config --global credential.helper store`
 
@@ -63,5 +63,5 @@ We will go over and work on the lab together this Friday. Please come prepared b
 * du and df
 * Best practices with git
     * https://stackoverflow.com/questions/572549/difference-between-git-add-a-and-git-add
-    * https://uwgda-jupyterbook.readthedocs.io/en/latest/resources/github.html#why-are-a-bunch-of-random-files-added-to-my-repo
+    * https://gda-wi27-jupyterbook.readthedocs.io/en/latest/resources/github.html#why-are-a-bunch-of-random-files-added-to-my-repo
 
