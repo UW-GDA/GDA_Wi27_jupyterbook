@@ -6,7 +6,7 @@ David Shean, Eric Gagliano, Quinn Brencher
 
 ## Preparation and discussion
 - Make sure you know where to find everything so you can stay on top of your assignments! 
-- Log into the class Jupyterhub and start your server (link pinned to the `#general` channel on slack!)
+- Log into the [class Jupyterhub](https://jupyter.rttl.uw.edu/2027-winter-cee-467-a) and start your server
     - If you're not able to log on, please let us know ASAP
 - Make sure to accept the invitation to join the [UW-GDA organization](https://github.com/UW-GDA) on Github (see [initial setup](../../resources/students/student_initial_setup.md))
 
@@ -16,7 +16,7 @@ David Shean, Eric Gagliano, Quinn Brencher
     - start a shell
     - start a notebook
     - storage and persistence
-    - our jupyterhub will be shut down in June 2027
+    - our jupyterhub will be accessible until June 11, 2027
 - Where is this running??
 
 ## Shell overview

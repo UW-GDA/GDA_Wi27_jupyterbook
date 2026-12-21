@@ -57,7 +57,7 @@ If you are experiencing strange behavior with the course Jupyterhub, please try 
  * See section on managing storage below to avoid this problem.
 
 ### Managing data storage and disk space
- * The default storage allocation for each student is 5 or 10 GB, which should be sufficient for the assignments. For project work, we can increase the storage allocation.
+ * Each student has 20 GB of storage, which should be sufficient for the assignments and project work.
  * Please make sure you are not storing multiple copies of large data directories.
  * Always use relative paths to load data from existing data directories elsewhere on the filesystem (like the `LS8_sample` directory), rather than copying them to your assignment repo. 
     * In the real world, you (or your employer) have to pay for every GB per month, so good to learn best practices now.

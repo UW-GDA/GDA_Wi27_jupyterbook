@@ -22,7 +22,7 @@ Sadly, our time together is coming to an end, which means the Jupyterhub will no
 
 ### Details
 
-We will be shutting down the course Jupyterhub within 30-60 days of the end of the quarter.
+The course Jupyterhub will be accessible until June 11, 2027.
 
 You will no longer be able to access your server, and all of the data you stored on the hub will be permanently deleted.
 
@@ -42,7 +42,7 @@ The easiest (smartest?) approach may be to compress and archive _everything_ in 
 
 1. On the hub, open a terminal and run the following command to check your total disk usage:  
 `cd ~ ; du -sh * ; du -sh .`
-1. If the final line of the output from the above command is >15 GB, I recommend you delete some large files that are no longer needed, especially zip, tif, grib or nc files that can be fetched from the original source the next time you run the notebook.
+1. If the final line of the output from the above command is >10 GB, I recommend you delete some large files that are no longer needed, especially zip, tif, grib or nc files that can be fetched from the original source the next time you run the notebook.
 1. Run the following command to create a [`tar.gz` archive](https://en.wikipedia.org/wiki/Tar_(computing)) of your home directory:  
 `cd ~ ; tar --exclude='.cache' -czvf gda_w2027_backup.tar.gz .` 
    * This may take a while depending on volume and number of files
