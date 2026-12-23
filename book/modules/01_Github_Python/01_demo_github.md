@@ -29,7 +29,7 @@ David Shean, Eric Gagliano, Quinn Brencher
 ## Set up git on Jupyterhub
 - Get a [personal access token](https://gda-wi27-jupyterbook.readthedocs.io/en/latest/resources/github.html#first-time-login) from Github
 - Run the following commands, replacing with your own info
-  - `git config --global user.name "George Brencher"`, 
+  - `git config --global user.name "Eric Gagliano"`, 
   - `git config --global user.email "egagli@uw.edu"`
 - Run the following command. Next time you enter your credentials (use the Github token as your password!), they will be saved.
   - `git config --global credential.helper store`
