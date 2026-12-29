@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """Distribute lab assignment repositories to students in a GitHub organization.
 
-For each student in a roster this script can:
+This script can:
 
-  invite    invite the student to join the organization (and, with --team,
-            a team in it, such as the student team that can read the solutions)
-  create    create a private copy of a "starter code" template repository, named
-            <template>-<username>, give the student write access to it (and,
-            with --staff-team, the instructor team as well), add a
+  invite    invite each student in a roster to join the organization (and, with
+            --student-team, the student team, which can read the solutions)
+  create    for each student, create a private copy of a "starter code" template
+            repository, named <template>-<username>, give the student write access
+            to it (and, with --admin-team, the instructor team as well), add a
             `feedback` branch that marks the starting point of the assignment, and
             open a "Feedback" pull request that compares the student's work to
             that starting point, for review with ReviewNB
   feedback  open the "Feedback" pull request in any student repository that does
             not have one yet (for example, after an interrupted create); with
-            --staff-team, also give the instructor team access to each repository
+            --admin-team, also give the instructor team access to each repository
 
 Requirements: Python 3.9+ and the GitHub CLI (https://cli.github.com), logged in
 (`gh auth login`) as an owner of the organization.
@@ -21,12 +21,18 @@ Requirements: Python 3.9+ and the GitHub CLI (https://cli.github.com), logged in
 The roster is a CSV file with one row per student and a column of GitHub usernames
 (for example, the responses exported from the background questionnaire), or a plain
 text file with one username per line. Keep the roster out of public repositories.
+Only invite needs it. create and feedback take their students from the members of
+the student team (--student-team), so students who have not accepted their
+invitation yet are left out, and are listed so you can remind them. Members of the
+instructor team (--admin-team) who are also in the student team are left out too.
+To work on a few students only, give create or feedback a roster instead.
 
 Examples:
 
-  python distribute_lab.py invite roster.csv --team w2027_students
-  python distribute_lab.py create 02_Python_Core_Packages roster.csv --staff-team gda_w2027_admin
-  python distribute_lab.py feedback 02_Python_Core_Packages roster.csv
+  python distribute_lab.py invite roster.csv --student-team gda_w2027_students
+  python distribute_lab.py create 02_NumPy_Pandas_Matplotlib --student-team gda_w2027_students --admin-team gda_w2027_admin
+  python distribute_lab.py feedback 02_NumPy_Pandas_Matplotlib --student-team gda_w2027_students
+  python distribute_lab.py create 02_NumPy_Pandas_Matplotlib late_adds.txt --admin-team gda_w2027_admin
 
 Add --dry-run to any command to print what would be done without changing anything.
 Every command is safe to run again: steps that are already done are skipped.
@@ -109,6 +115,13 @@ class GitHub:
             sys.exit(f"gh api {endpoint} failed:\n{result.stderr.strip()}")
         return json.loads(result.stdout) if result.stdout.strip() else {}
 
+    def list(self, endpoint, field="login"):
+        """GET every page of an API endpoint that returns a list; return one field of each item."""
+        result = self._run(["api", "--paginate", endpoint, "--jq", f".[].{field}"])
+        if result.returncode != 0:
+            sys.exit(f"gh api {endpoint} failed:\n{result.stderr.strip()}")
+        return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+
     def change(self, description, args, body=None):
         """Run a command that changes something on GitHub (or print it for --dry-run).
 
@@ -146,6 +159,25 @@ def invite(gh, org, usernames, team=None):
         gh.change(f"invite {user} to {target}", ["api", "-X", "PUT", endpoint, "-f", "role=member"])
 
 
+def team_students(gh, org, student_team, admin_team=None):
+    """GitHub usernames of the students: the members of the student team."""
+    check_team(gh, org, student_team)
+    members = gh.list(f"orgs/{org}/teams/{student_team}/members?per_page=100")
+    if admin_team is not None:
+        check_team(gh, org, admin_team)
+        admins = {name.lower() for name in gh.list(f"orgs/{org}/teams/{admin_team}/members?per_page=100")}
+        skipped = [name for name in members if name.lower() in admins]
+        if skipped:
+            print(f"Leaving out members of {admin_team}: {', '.join(skipped)}")
+        members = [name for name in members if name.lower() not in admins]
+    pending = gh.list(f"orgs/{org}/teams/{student_team}/invitations?per_page=100")
+    print(f"{len(members)} students in the {student_team} team")
+    if pending:
+        print(f"{len(pending)} invited but not yet accepted (no repository until they accept): "
+              f"{', '.join(pending)}")
+    return members
+
+
 def give_team_access(gh, org, repo, team):
     """Give the instructor team write access to a student repository, unless it has it."""
     endpoint = f"orgs/{org}/teams/{team}/repos/{repo}"
@@ -174,8 +206,8 @@ def wait_for_default_branch(gh, repo, timeout=90):
     return None, None
 
 
-def create(gh, org, template, usernames, feedback_branch, staff_team=None):
-    check_team(gh, org, staff_team)
+def create(gh, org, template, usernames, feedback_branch, admin_team=None):
+    check_team(gh, org, admin_team)
     template_info = gh.get(f"repos/{org}/{template}")
     if template_info is None:
         sys.exit(f"Starter code repository {org}/{template} not found")
@@ -200,8 +232,8 @@ def create(gh, org, template, usernames, feedback_branch, staff_team=None):
             f"give {user} write access",
             ["api", "-X", "PUT", f"repos/{repo}/collaborators/{user}", "-f", "permission=push"],
         )
-        if staff_team is not None:
-            give_team_access(gh, org, repo, staff_team)
+        if admin_team is not None:
+            give_team_access(gh, org, repo, admin_team)
 
         if gh.dry_run:
             print(f"    would add a {feedback_branch} branch at the first commit "
@@ -281,13 +313,13 @@ def open_feedback_pull_request(gh, repo, feedback_branch):
     )
 
 
-def feedback(gh, org, template, usernames, feedback_branch, staff_team=None):
-    check_team(gh, org, staff_team)
+def feedback(gh, org, template, usernames, feedback_branch, admin_team=None):
+    check_team(gh, org, admin_team)
     for user in usernames:
         repo = f"{org}/{template}-{user}"
         print(repo)
-        if staff_team is not None and gh.get(f"repos/{repo}") is not None:
-            give_team_access(gh, org, repo, staff_team)
+        if admin_team is not None and gh.get(f"repos/{repo}") is not None:
+            give_team_access(gh, org, repo, admin_team)
         open_feedback_pull_request(gh, repo, feedback_branch)
 
 
@@ -301,31 +333,38 @@ def main():
     common.add_argument("--dry-run", action="store_true", help="print what would be done, change nothing")
     with_branch = argparse.ArgumentParser(add_help=False)
     with_branch.add_argument("--feedback-branch", default="feedback", help="name of the feedback branch")
-    with_branch.add_argument("--staff-team", help="slug of the instructor team to give write access "
+    with_branch.add_argument("--student-team", help="slug of the student team: its members get a "
+                             "repository, e.g. gda_w2027_students (instead of a roster)")
+    with_branch.add_argument("--admin-team", help="slug of the instructor team to give write access "
                              "to each student repository, e.g. gda_w2027_admin")
 
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("invite", parents=[common], help="invite students to the organization")
     p.add_argument("roster")
-    p.add_argument("--team", help="slug of a team to add the students to, e.g. w2027_students")
+    p.add_argument("--student-team", help="slug of a team to add the students to, e.g. gda_w2027_students")
     p = sub.add_parser("create", parents=[common, with_branch], help="create a repository for each student")
     p.add_argument("template", help="name of the starter code (template) repository")
-    p.add_argument("roster")
+    p.add_argument("roster", nargs="?", help="roster file, to use instead of --student-team")
     p = sub.add_parser("feedback", parents=[common, with_branch], help="open Feedback pull requests")
     p.add_argument("template", help="name of the starter code (template) repository")
-    p.add_argument("roster")
+    p.add_argument("roster", nargs="?", help="roster file, to use instead of --student-team")
     args = parser.parse_args()
 
-    usernames = read_roster(args.roster, args.column)
-    print(f"{len(usernames)} students in {args.roster}")
     gh = GitHub(dry_run=args.dry_run)
+    if args.command != "invite" and (args.roster is None) == (args.student_team is None):
+        parser.error("give either --student-team or a roster file (not both)")
+    if args.roster is not None:
+        usernames = read_roster(args.roster, args.column)
+        print(f"{len(usernames)} students in {args.roster}")
+    else:
+        usernames = team_students(gh, args.org, args.student_team, args.admin_team)
 
     if args.command == "invite":
-        invite(gh, args.org, usernames, args.team)
+        invite(gh, args.org, usernames, args.student_team)
     elif args.command == "create":
-        create(gh, args.org, args.template, usernames, args.feedback_branch, args.staff_team)
+        create(gh, args.org, args.template, usernames, args.feedback_branch, args.admin_team)
     elif args.command == "feedback":
-        feedback(gh, args.org, args.template, usernames, args.feedback_branch, args.staff_team)
+        feedback(gh, args.org, args.template, usernames, args.feedback_branch, args.admin_team)
 
 
 if __name__ == "__main__":
