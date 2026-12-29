@@ -101,6 +101,9 @@ class GitHub:
         if result.returncode != 0:
             if "404" in result.stderr or "Not Found" in result.stderr:
                 return None
+            if "Git Repository is empty" in result.stderr:
+                # a repository made from a template has no commits for its first few seconds
+                return None
             sys.exit(f"gh api {endpoint} failed:\n{result.stderr.strip()}")
         return json.loads(result.stdout) if result.stdout.strip() else {}
 
