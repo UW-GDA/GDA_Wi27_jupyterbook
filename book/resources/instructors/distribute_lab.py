@@ -6,12 +6,14 @@ For each student in a roster this script can:
   invite    invite the student to join the organization (and, with --team,
             a team in it, such as the student team that can read the solutions)
   create    create a private copy of a "starter code" template repository, named
-            <template>-<username>, give the student write access to it, add a
+            <template>-<username>, give the student write access to it (and,
+            with --staff-team, the instructor team as well), add a
             `feedback` branch that marks the starting point of the assignment, and
             open a "Feedback" pull request that compares the student's work to
             that starting point, for review with ReviewNB
   feedback  open the "Feedback" pull request in any student repository that does
-            not have one yet (for example, after an interrupted create)
+            not have one yet (for example, after an interrupted create); with
+            --staff-team, also give the instructor team access to each repository
 
 Requirements: Python 3.9+ and the GitHub CLI (https://cli.github.com), logged in
 (`gh auth login`) as an owner of the organization.
@@ -23,7 +25,7 @@ text file with one username per line. Keep the roster out of public repositories
 Examples:
 
   python distribute_lab.py invite roster.csv --team w2027_students
-  python distribute_lab.py create 02_Python_Core_Packages roster.csv
+  python distribute_lab.py create 02_Python_Core_Packages roster.csv --staff-team gda_w2027_admin
   python distribute_lab.py feedback 02_Python_Core_Packages roster.csv
 
 Add --dry-run to any command to print what would be done without changing anything.
@@ -144,6 +146,21 @@ def invite(gh, org, usernames, team=None):
         gh.change(f"invite {user} to {target}", ["api", "-X", "PUT", endpoint, "-f", "role=member"])
 
 
+def give_team_access(gh, org, repo, team):
+    """Give the instructor team write access to a student repository, unless it has it."""
+    endpoint = f"orgs/{org}/teams/{team}/repos/{repo}"
+    if gh.get(endpoint) is not None:
+        print(f"    {team} team already has access")
+        return
+    gh.change(f"give the {team} team write access",
+              ["api", "-X", "PUT", endpoint, "-f", "permission=push"])
+
+
+def check_team(gh, org, team):
+    if team is not None and gh.get(f"orgs/{org}/teams/{team}") is None:
+        sys.exit(f"Team {team} not found in {org}: create it first, or check the spelling")
+
+
 def wait_for_default_branch(gh, repo, timeout=90):
     """A repository made from a template is filled in a few seconds after it is created."""
     deadline = time.time() + timeout
@@ -157,7 +174,8 @@ def wait_for_default_branch(gh, repo, timeout=90):
     return None, None
 
 
-def create(gh, org, template, usernames, feedback_branch):
+def create(gh, org, template, usernames, feedback_branch, staff_team=None):
+    check_team(gh, org, staff_team)
     template_info = gh.get(f"repos/{org}/{template}")
     if template_info is None:
         sys.exit(f"Starter code repository {org}/{template} not found")
@@ -182,6 +200,8 @@ def create(gh, org, template, usernames, feedback_branch):
             f"give {user} write access",
             ["api", "-X", "PUT", f"repos/{repo}/collaborators/{user}", "-f", "permission=push"],
         )
+        if staff_team is not None:
+            give_team_access(gh, org, repo, staff_team)
 
         if gh.dry_run:
             print(f"    would add a {feedback_branch} branch at the first commit "
@@ -261,10 +281,14 @@ def open_feedback_pull_request(gh, repo, feedback_branch):
     )
 
 
-def feedback(gh, org, template, usernames, feedback_branch):
+def feedback(gh, org, template, usernames, feedback_branch, staff_team=None):
+    check_team(gh, org, staff_team)
     for user in usernames:
-        print(f"{org}/{template}-{user}")
-        open_feedback_pull_request(gh, f"{org}/{template}-{user}", feedback_branch)
+        repo = f"{org}/{template}-{user}"
+        print(repo)
+        if staff_team is not None and gh.get(f"repos/{repo}") is not None:
+            give_team_access(gh, org, repo, staff_team)
+        open_feedback_pull_request(gh, repo, feedback_branch)
 
 
 def main():
@@ -277,6 +301,8 @@ def main():
     common.add_argument("--dry-run", action="store_true", help="print what would be done, change nothing")
     with_branch = argparse.ArgumentParser(add_help=False)
     with_branch.add_argument("--feedback-branch", default="feedback", help="name of the feedback branch")
+    with_branch.add_argument("--staff-team", help="slug of the instructor team to give write access "
+                             "to each student repository, e.g. gda_w2027_admin")
 
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("invite", parents=[common], help="invite students to the organization")
@@ -297,9 +323,9 @@ def main():
     if args.command == "invite":
         invite(gh, args.org, usernames, args.team)
     elif args.command == "create":
-        create(gh, args.org, args.template, usernames, args.feedback_branch)
+        create(gh, args.org, args.template, usernames, args.feedback_branch, args.staff_team)
     elif args.command == "feedback":
-        feedback(gh, args.org, args.template, usernames, args.feedback_branch)
+        feedback(gh, args.org, args.template, usernames, args.feedback_branch, args.staff_team)
 
 
 if __name__ == "__main__":

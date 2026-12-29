@@ -37,11 +37,12 @@
 See "Assignment distribution" in the [initial setup](instructor_initial_setup.md) for the one-time setup of the `distribute_lab.py` script and the roster.
 
 1. Make sure the roster is up to date, and that new students have been invited to the organization
-1. Check what will be created: `python distribute_lab.py create 02_Python_Core_Packages roster.csv --dry-run`
-1. Create the repositories: `python distribute_lab.py create 02_Python_Core_Packages roster.csv`
+1. Check what will be created: `python distribute_lab.py create 02_Python_Core_Packages roster.csv --staff-team gda_wYYYY_admin --dry-run`
+1. Create the repositories: `python distribute_lab.py create 02_Python_Core_Packages roster.csv --staff-team gda_wYYYY_admin`
     * For each student, this creates a private repository `02_Python_Core_Packages-username` from the starter code, gives the student write access, adds a `feedback` branch that marks the starting point of the assignment, and opens a "Feedback" pull request
     * The Feedback pull request compares the student's work (default branch) to the starting point (`feedback` branch), and updates every time the student pushes. To open it in a new repository, the script first adds a "Start of assignment" commit that changes no files.
-    * Private, so students can't see each other's answers before the deadline
+    * `--staff-team` gives the instructor team write access to each repository, so TAs can review and help without being owners of the Github Organization
+    * Private, so students can't see each other's answers before the deadline. Only the student, the instructor team and the owners of the Github Organization can see a repository.
     * Students who have not yet accepted the invitation to join the organization get a separate email invitation to their repository
 1. The command can be run again at any time (e.g., for a student who adds the course late). Existing repositories are left alone.
 
@@ -98,6 +99,7 @@ During class:
 * Every student repository already has a "Feedback" pull request, opened when the repository was created
 * If one is missing (e.g., the create command was interrupted), this opens it in every repository that does not have one:
     * `python distribute_lab.py feedback 02_Python_Core_Packages roster.csv`
+    * Add `--staff-team gda_wYYYY_admin` to also give the instructor team access to repositories that were created without it
 * To do the same by hand for a single repository:
     * If feedback branch does not exist:
         * Click on "commits" header
