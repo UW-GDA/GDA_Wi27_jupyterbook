@@ -19,17 +19,17 @@ This course explores geospatial data processing, analysis, interpretation, and v
 
 ## Samples
 
-**ICESat satellite laser altimetry data over Western U.S. (modules 3-4, 6)**
+**ICESat satellite laser altimetry data over Western U.S. (module 2)**
 ![ICESat points](./resources/sample_img/glas_combined.png)  
-**Estimating snow-covered area for Mt. Rainier from Landsat-8 multi-spectral satellite imagery (module 5)**
+**Estimating snow-covered area for Mt. Rainier from Landsat-8 multi-spectral satellite imagery (module 4)**
 ![Rainer LS8 Snowcover](./resources/sample_img/rainier_LS8_snowcover.png)  
-**Raster DEM analysis to estimate impacts of sea level rise and hazards near WA highways (module 7)**
+**Raster DEM analysis to estimate impacts of sea level rise and hazards near WA highways (module 6)**
 ![whidbey_slr](./resources/sample_img/whidbey_slr.png)
 ![WA highways](./resources/sample_img/wa_highways.png)  
 **Western U.S. SNOTEL station analysis (module 8)**
 ![Rainier SNOTEL](./resources/sample_img/rainier_snotel_corr_ts.png)
 ![SNOTEL perc normal](./resources/sample_img/snotel_paradise_perc_normal_westernUS.png)  
-**Global and regional climate reanalysis data (module 9)**
+**Global and regional climate reanalysis data (module 7)**
 ![ERA5 Climatology](./resources/sample_img/era5_climatology.png)
 ![ERA5 WA](./resources/sample_img/era5_wa_2panel.png)
 
@@ -119,6 +119,6 @@ The content of this repository is licensed under a <a rel="license" href="http:/
 
 ## Citation
 If you use content or code in a publication, please cite as:  
-> Shean, D. (2023), Geospatial Data Analysis with Python: Course material from the Winter 2023 offering at the University of Washington (CEE467/CEWA567), Zenodo, http://doi.org/10.5281/zenodo.3978778  
+> Shean, D., Gagliano, E., and Brencher, Q. (2027), Geospatial Data Analysis with Python: Course material from the Winter 2027 offering at the University of Washington (CEE467/CEWA567), Zenodo, http://doi.org/10.5281/zenodo.3978778  
 
 If you learn from this material, or you use some of this material in a different course, please show your support by clicking the "Star" button in upper right corner of the repo page. Thanks!

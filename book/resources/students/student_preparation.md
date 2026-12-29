@@ -65,4 +65,4 @@ Just sitting in on lectures or demos will be far less useful. Furthermore, we ar
 
 If you are still interested in auditing (rather than registering graded credits), please reach out to me via email and provide a little background on your situation. I will make a final decision depending on enrollment, TA load, classroom capacity, etc. 
 
-With that said, you are more than welcome to pursue this as an independent study. All of the course materials are posted on this site. You can work through select modules on your own schedule, or synchronously work through all materials during winter quarter with the class schedule. I can provide access to the solutions so you can self-evaluate, as long as you agree with the 
+With that said, you are more than welcome to pursue this as an independent study. All of the course materials are posted on this site. You can work through select modules on your own schedule, or synchronously work through all materials during winter quarter with the class schedule. I can provide access to the solutions so you can self-evaluate, as long as you agree with the request in the solutions repository not to share or distribute them.
