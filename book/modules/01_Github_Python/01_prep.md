@@ -19,7 +19,7 @@ We are going to “flip the classroom” for the first two weeks. Before class, 
 ## Reading and Tutorials - *Complete before first Friday lab* (~2.5-3 hours)
 I recommend that you break these lessons up into a few sessions, so you have some time to digest what you’re learning (don’t attempt to get through everything an hour before lab starts). Even if you are already an expert on these topics, please take some time to work through the lessons. I guarantee that you will learn something new or will gain a better understanding of something that you’ve seen before (I certainly did).
 
-You'll want to login to our class jupyterhub so you can access a terminal to work on the following lessons (make sure you attempt some of the relevant examples!). 
+Log in to our [class Jupyterhub](https://jupyter.rttl.uw.edu/2027-winter-cee-467-a) so you have a terminal to work through the following lessons (make sure you try some of the examples!).
 
 ### 1. Navigating the command line (~5-10 min)
 * [Bash Commands to Manage Directories and Files](https://www.earthdatascience.org/courses/intro-to-earth-data-science/open-reproducible-science/bash/bash-commands-to-manage-directories-files/)
@@ -33,10 +33,13 @@ You'll want to login to our class jupyterhub so you can access a terminal to wor
 ### 3. A Whirlwind Tour of Python (~2 hours)
 * Now that you've learned the basics of git, you can use the git clone command to download the [Whirlwind Tour of Python](https://github.com/jakevdp/WhirlwindTourOfPython/tree/master) tutorial to your jupyterhub
     * Hint: on the jupyterhub, run the following command in the terminal: `git clone https://github.com/jakevdp/WhirlwindTourOfPython.git`
-* Now you can open and work through the tutorial notebooks! You should complete these sequentially, potentially skipping notebooks 09, 10, 12, 16, and 17 if you're feeling tired or overwhelmed.
+* Now you can open and work through the tutorial notebooks, in order.
+    * Lab 1 leans on notebooks 02 through 08, 11, and the first two sections of 14 (stop at "Flexible Pattern Matching with Regular Expressions").
+    * Skim 00, 01 and 13.
+    * You can skip 09, 10, 12 and 15 for now (we cover the tools previewed in 15 in week 2). 16 and 17 are a reading list and figure code, not lessons.
 
 
-## Assignment - *Due before class this Friday*
+## Assignment - *Due before Friday lab*
 * Complete the above reading assignments
 * Fill out this [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSc1t2mh1Iyv7t13CkE1GVUqZg981qQyn5MRzEJ0G7-3nzFpYQ/viewform?usp=publish-editor) about the reading assignment
 

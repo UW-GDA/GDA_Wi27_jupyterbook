@@ -27,7 +27,7 @@ David Shean, Eric Gagliano, Quinn Brencher
 - `ls -l` - modification timestamps
 
 ## Set up git on Jupyterhub
-- Get a [personal access token](https://gda-wi27-jupyterbook.readthedocs.io/en/latest/resources/github.html#first-time-login) from Github
+- Get a [personal access token](../../resources/github.md#create-personal-access-token-pat) from Github
 - Run the following commands, replacing with your own info
   - `git config --global user.name "Your Name"`
   - `git config --global user.email "you@uw.edu"` (use the email on your Github account)
@@ -36,7 +36,9 @@ David Shean, Eric Gagliano, Quinn Brencher
 
 ## Basic git / Github workflow
 1. Discussion: git vs. github, local vs remote 
-2. Use `git clone` to download Github starter assignment to the Jupyterhub
+2. Use `git clone` to download two repositories to the Jupyterhub:
+    - the course book, into your home directory: `cd ~` then `git clone https://github.com/UW-GDA/GDA_Wi27_jupyterbook.git`
+    - your Lab 01 repository, into a `labs` folder: `mkdir ~/labs`, `cd ~/labs`, then `git clone [paste url]`. It is in the [UW-GDA organization](https://github.com/UW-GDA) and is named `01_Github_Python-yourusername` (see the [weekly workflow](../../resources/students/student_weekly_workflow.md)). Be careful of where you clone!
 3. Try a `git status`
 4. Put your name on the assignment on the remote repository
 5. Try a `git status`
@@ -47,15 +49,15 @@ David Shean, Eric Gagliano, Quinn Brencher
 10. Try `git log`
 
 ## Lab 01 assignment (due NEXT Friday)
-1. Create `labs` folder
-1. Find your Lab 01 repository in the [UW-GDA organization](https://github.com/UW-GDA) (see the [weekly workflow](../../resources/students/student_weekly_workflow.md))
-1. Clone assignment locally into the labs folder - be careful of where you clone!!
+The lab is the notebook `01_lab.ipynb` in the repository you just cloned (`~/labs/01_Github_Python-yourusername`).
+
+Practice before Friday (not graded), in your lab repository:
 1. Add a folder `ramblings`
-1. Add a file in that folder called `my_thoughts_on_git.txt` 
+1. Add a file in that folder called `my_thoughts_on_git.txt`
 1. Add some of your thoughts
 1. Practice the add, commit, push workflow!
 
-We will go over and work on the lab together this Friday. Please come prepared by doing this week's reading. The intro questionnaire is due this Friday before lab.
+We will go over and work on the lab together this Friday. Please come prepared by doing this week's reading. The reading feedback form on the [prep page](01_prep.md) is due before Friday lab.
 
 ## Other topics to discuss
 * You will make mistakes, it's OK, can always start over with git
@@ -63,5 +65,5 @@ We will go over and work on the lab together this Friday. Please come prepared b
 * du and df
 * Best practices with git
     * https://stackoverflow.com/questions/572549/difference-between-git-add-a-and-git-add
-    * https://gda-wi27-jupyterbook.readthedocs.io/en/latest/resources/github.html#why-are-a-bunch-of-random-files-added-to-my-repo
+    * [Why are a bunch of random files added to my repo?](../../resources/github.md#why-are-a-bunch-of-random-files-added-to-my-repo)
 
