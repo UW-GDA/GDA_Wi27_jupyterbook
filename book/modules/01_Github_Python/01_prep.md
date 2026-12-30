@@ -9,6 +9,11 @@ Please quickly read through this entire document once, then go back and start ta
 ## Overview
 We are going to “flip the classroom” for the first two weeks. Before class, you will be responsible for reviewing material from external resources--this is your week 1 homework! During our Monday and Wednesday lectures and Friday lab, I will briefly review some of this material and do an interactive demo. Then we will discuss questions and clarify concepts as a class, and then collaboratively work on our lab assignments to help solidify the concepts. It makes for a busier than average first two weeks, but I think this is the best use of our limited time together. That way, we can start working with geospatial data in earnest starting week 2!
 
+This week in class:
+* Monday: course introduction, a tour of the [kinds of geospatial data](geospatial_gallery.ipynb) we will use this quarter, and the [Github demo](01_demo_github.md)
+* Wednesday: [Python demo](01_demo_python.ipynb)
+* Friday lab: start Lab 1 together
+
 ## Logistics - *Complete before the first lecture on Monday, January 4* (~30 min)
 * Review the [syllabus](https://docs.google.com/document/d/1T2oWgXSAAMk8P1CTTlH_jLzYFLb6TwoeCip3bhSsY6o/edit?usp=sharing) and [Code of Conduct](../../resources/code_of_conduct.md)
     * Access is restricted to UW Google accounts!
