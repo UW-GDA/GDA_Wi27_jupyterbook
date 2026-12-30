@@ -13,13 +13,13 @@ Now that we've learned the basics of vector, raster, and nDarray operations, thi
 We differentiate geostatistics from statistics by its explicit consideration of spatial location and relationships. While traditional statistics often assumes observations are independent and identically distributed, geostatistics acknowledges that geographic data violates this assumption due to spatial autocorrelation. Geostatistics provides specialized techniques to analyze and model these spatial dependencies.
 
 ![alt text](https://freshbiostats.wordpress.com/wp-content/uploads/2013/03/spatial_map2.png)    
-Source: https://freshbiostats.wordpress.com/wp-content/uploads/2013/03/spatial_map2.png
+Source: [FreshBiostats](https://freshbiostats.wordpress.com/), CC BY-SA 3.0
 
 ### Tobler's first law of geography
 In a [1970 publication on urban growth in Detroit](https://doi.org/10.2307/143141), Waldo Tobler coined and invoked the [First Law of Geography](https://en.wikipedia.org/wiki/Tobler%27s_first_law_of_geography), stating that "everything is related to everything else, but near things are more related than distant things.". This principle forms the foundation of geostatistics, acknowledging that observations in space tend to be related, with the strength of the relationship often decreasing with distance.
 
 ![alt text](https://mgimond.github.io/Spatial/img/Random_maps.png)  
-Source: https://mgimond.github.io/Spatial/img/Random_maps.png
+Source: Manuel Gimond, [Intro to GIS and Spatial Analysis](https://mgimond.github.io/Spatial/)
 
 ## Exploratory spatial data analysis
 ### From correlation to autocorrelation 
@@ -30,37 +30,33 @@ Positive temporal autocorrelation indicates some sort of repeating pattern in ti
 
 Positive spatial autocorrelation indicates that similar values tend to cluster together (e.g. snow depth), while negative spatial autocorrelation shows a pattern where dissimilar values are near each other (e.g. a checkerboard pattern). The absence of spatial autocorrelation suggests a random spatial distribution.
 
-![spatial_autocorr](https://emilkirkegaard.dk/en/wp-content/uploads/SAC_illu.png)   
-Source: https://emilkirkegaard.dk/en/wp-content/uploads/SAC_illu.png
+![Three grids showing positive (clustered), negative (checkerboard) and no (random) spatial autocorrelation](https://www.safegraph.com/wp-content/uploads/2026/07/Infographic-showing-positive-1024x683.webp)   
+Source: SafeGraph, https://www.safegraph.com/wp-content/uploads/2026/07/Infographic-showing-positive-1024x683.webp
 
 
 ### Quantifying spatial autocorrelation: Global Moran's I
 
-To quantify spatial autocorrelation, we'll often use Global Moran's I and Local Moran's I. Global Moran's I varies from -1 to 1, and yields one summary statistic for your entire dataset, and is best when your dataset is homogenous and you don't expect local dependencies.
-
-![alt text](imgs/autocrr.png)
-Source: https://gisgeography.com/spatial-autocorrelation-moran-i-gis/
+To quantify spatial autocorrelation, we'll often use Global Moran's I and Local Moran's I. Global Moran's I varies from -1 to 1, and yields one summary statistic for your entire dataset, and is best when your dataset is homogeneous and you don't expect local dependencies.
 
 ![alt](https://blasbenito.github.io/spatialRF_talk/talk_files/figure-html/unnamed-chunk-2-1.png)    
 Source: https://blasbenito.github.io/spatialRF_talk/talk.html#1 
 
 ### Quantifying spatial autocorrelation: Local Moran's I
 
-Even if you expect your dataset to be homogenous, you still might want to look at a more localized measure of spatial autocorrelation. Local Moran's I does this, yielding a statistic at each sampled point, facilitating the identification of clusters and outliers.
+Even if you expect your dataset to be homogeneous, you still might want to look at a more localized measure of spatial autocorrelation. Local Moran's I does this, yielding a statistic at each sampled point, facilitating the identification of clusters and outliers.
 
 ![local_morans](https://geodacenter.github.io/workbook/6a_local_auto/pics6a/11_lowlow_1.png)    
-Source: https://geodacenter.github.io/workbook/6a_local_auto/lab6a.html
+Source: GeoDa Center, [GeoDa workbook](https://geodacenter.github.io/workbook/6a_local_auto/lab6a.html)
 
 ### Quantifying spatial variability: Semivariograms
 
-The semi-varigoram is an important tool in geostatistics that quantifies the spatial dependence of a variable by measuring and modeling variance as a function of lag distance. Typically, we create a semivariogram by sampling pairs of data points, and then we fit a mathematical function to these points. There are 3 important variogram parameters...
+The semivariogram is an important tool in geostatistics that quantifies the spatial dependence of a variable by measuring and modeling variance as a function of lag distance. Typically, we create a semivariogram by sampling pairs of data points, and then we fit a mathematical function to these points. There are 3 important variogram parameters...
 
-- sill: semivariance level where there is no spatial correlation
-- range: distance where there is spatial correlation
-- nugget: measurement error or small spatial scale variance
+- sill: the semivariance where the curve levels off. Pairs this far apart are no more alike than any two points in the dataset
+- range: the lag distance at which the curve reaches the sill. Closer than this, nearby points are related
+- nugget: the semivariance at zero distance, from measurement error and variation at scales smaller than the station spacing
 
-![variogram](https://www.researchgate.net/profile/Lahcen-Bahi-2/publication/277581532/figure/fig2/AS:294403290746895@1447202622618/Typical-semivariogram-and-its-components-The-technique-of-variogram-or-semi-variogram_W640.jpg)  
-Source: http://dx.doi.org/10.15446/esrj.v18n2.41173 
+![Semivariogram with the nugget, sill and range labeled](imgs/variogram_components.png)
 
 
 Check out the fantastic [GeostatsPy demo notebook on variograms](https://geostatsguy.github.io/GeostatsPyDemos_Book/GeostatsPy_variogram_calculation.html). We won't be using the package used in this notebook, but the introductory material is great for understanding variograms--why we use them, how we use them, and the underlying assumptions of variography.
@@ -68,23 +64,19 @@ Check out the fantastic [GeostatsPy demo notebook on variograms](https://geostat
 
 ## Spatial interpolation methods
 
-Spatial interpolation allows us to estimate values at locations with no data based on observed values at known locations. Spatial interpolation is important for when we'd like to create continuous surfaces from point observations, or for when we'd like to predict values at unsampled locations. The most common techniques can be divided into deterministic methods, geostatistical / probabalistic methods, and machine learning approaches.
+Spatial interpolation allows us to estimate values at locations with no data based on observed values at known locations. Spatial interpolation is important for when we'd like to create continuous surfaces from point observations, or for when we'd like to predict values at unsampled locations. The most common techniques can be divided into deterministic methods, geostatistical / probabilistic methods, and machine learning approaches.
 
 ![interp](https://raw.githubusercontent.com/NEONScience/NEON-Data-Skills/main/graphics/geospatial-skills/idw_interpolation_QGIS.png)    
-Source: https://www.neonscience.org/resources/learning-hub/tutorials/spatial-interpolation-basics
+Source: NEON (Battelle), [Spatial interpolation basics](https://www.neonscience.org/resources/learning-hub/tutorials/spatial-interpolation-basics)
 
 ![methods](https://raw.githubusercontent.com/NEONScience/NEON-Data-Skills/main/graphics/geospatial-skills/gridding_approaches.png)  
-Source: https://www.neonscience.org/resources/learning-hub/tutorials/spatial-interpolation-basics
+Source: NEON (Battelle), [Spatial interpolation basics](https://www.neonscience.org/resources/learning-hub/tutorials/spatial-interpolation-basics)
 
 ### Deterministic vs Geostatistical methods
 
-The main difference between deterministic interpolation methods and geostatistical / Kriging methods has to do with how weighting scheme. Deterministic methods will specify a mathematical formula for how weighting changes over distances (e.g. inverse distance weighting), whereas geostatistical methods determine optimal weights based on the spatial correlation structure (quantified by the semivariogram), allowing for accounting of directional dependences (anisotropy). Geostatistical methods can also provide prediction uncertainty estimates at each location, though they are usually more computationally expensive. Check out [this page](https://pro.arcgis.com/en/pro-app/latest/tool-reference/3d-analyst/how-kriging-works.htm 
-) on how the variogram and Kriging methods are related.
+The main difference between deterministic interpolation methods and geostatistical / Kriging methods is the weighting scheme. Deterministic methods will specify a mathematical formula for how weighting changes over distances (e.g. inverse distance weighting), whereas geostatistical methods determine optimal weights based on the spatial correlation structure (quantified by the semivariogram), allowing for accounting of directional dependences (anisotropy). Geostatistical methods can also provide prediction uncertainty estimates at each location, though they are usually more computationally expensive. Check out [this page](https://pro.arcgis.com/en/pro-app/latest/tool-reference/3d-analyst/how-kriging-works.htm) on how the variogram and Kriging methods are related.
 
-![idw_kriging](https://trangthuyvo.wordpress.com/wp-content/uploads/2018/09/rrsda.png)  
-Source: https://trangthuyvo.wordpress.com/2018/09/05/difference-between-idw-and-kriging-variogram-graph/    
-![ok](https://i.ytimg.com/vi/aSr9KzrgsGY/maxresdefault.jpg) 
-Source: https://www.youtube.com/watch?v=aSr9KzrgsGY
+Video on kriging: https://www.youtube.com/watch?v=aSr9KzrgsGY
 
 
 
