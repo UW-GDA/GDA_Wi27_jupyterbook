@@ -21,7 +21,7 @@ David Shean, Eric Gagliano, Quinn Brencher
 
 ## Shell overview
 - Discussion of prompt (jovyan)
-- Disucssion of file system navigation (all the way to /)
+- Discussion of file system navigation (all the way to /)
 - Commands and arguments
 - Tab completion
 - `ls -l` - modification timestamps
@@ -29,8 +29,8 @@ David Shean, Eric Gagliano, Quinn Brencher
 ## Set up git on Jupyterhub
 - Get a [personal access token](https://gda-wi27-jupyterbook.readthedocs.io/en/latest/resources/github.html#first-time-login) from Github
 - Run the following commands, replacing with your own info
-  - `git config --global user.name "Eric Gagliano"`, 
-  - `git config --global user.email "egagli@uw.edu"`
+  - `git config --global user.name "Your Name"`
+  - `git config --global user.email "you@uw.edu"` (use the email on your Github account)
 - Run the following command. Next time you enter your credentials (use the Github token as your password!), they will be saved.
   - `git config --global credential.helper store`
 
@@ -48,14 +48,14 @@ David Shean, Eric Gagliano, Quinn Brencher
 
 ## Lab 01 assignment (due NEXT Friday)
 1. Create `labs` folder
-1. Follow week 01 lab assignment link distributed through slack channel 
+1. Find your Lab 01 repository in the [UW-GDA organization](https://github.com/UW-GDA) (see the [weekly workflow](../../resources/students/student_weekly_workflow.md))
 1. Clone assignment locally into the labs folder - be careful of where you clone!!
 1. Add a folder `ramblings`
 1. Add a file in that folder called `my_thoughts_on_git.txt` 
 1. Add some of your thoughts
 1. Practice the add, commit, push workflow!
 
-We will go over and work on the lab together this Friday. Please come prepared by doing this weeks reading assignment--the feedback form is due this Friday before class.
+We will go over and work on the lab together this Friday. Please come prepared by doing this week's reading. The intro questionnaire is due this Friday before lab.
 
 ## Other topics to discuss
 * You will make mistakes, it's OK, can always start over with git

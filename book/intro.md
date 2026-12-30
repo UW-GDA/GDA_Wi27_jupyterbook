@@ -12,7 +12,7 @@ This course explores geospatial data processing, analysis, interpretation, and v
 
 ## Highlights  
 - Aspects of both data engineering and data science, with exploratory data analysis approach
-- Learn how to programatically answer real-world remote sensing and GIS questions (and how to ask new questions)
+- Learn how to programmatically answer real-world remote sensing and GIS questions (and how to ask new questions)
 - Query and process geospatial data on-the-fly, without manual downloads
 - Limited emphasis on machine learning, but some examples scattered throughout labs (e.g., K-means clustering)
 - Examples focus on Washington state and Western U.S., with applications in snow hydrology and other CEE disciplines
@@ -67,18 +67,13 @@ Follow the above link for answers to FAQ:
 * I've never used GIS before, is that a problem?
 
 ### Weekly workflow
-* Students independently complete online reading assignments or work through tutorials prior to lab
-* In-person 50-minute lecture/demo/discussion on Monday and Wednesday, 4:00-4:50 pm, in More Hall (MOR) 234
-    * Will be recorded for students who cannot attend synchronously
-* In-person 3-hour lab session on Friday, 1:30-4:20 pm, in More Hall (MOR) 234
-    * Initial 5-15 minutes for students to meet and discuss previous lab exercises without instructor
-    * Next 15-30 minutes: logistics and some discussion around lingering questions/issues
-    * Next 30-60 minutes: lab introduction and demo for new material
-    * Will be recorded for students who cannot attend synchronously
-    * Remainder of lab for groups of students to work through lab materials, discuss, write code, troubleshoot, and try to complete exercises together
-* Students finish exercises (and "extra credit" challenge problems) for homework (due the following week). Students report ~6-12 hours outside of the 3-hour lab required to complete reading and homework
+* Before class: the reading or tutorial on that week's prep page
+* Monday and Wednesday, 4:00-4:50 pm, More Hall (MOR) 234: lecture, demo and discussion
+* Friday, 1:30-4:20 pm, More Hall (MOR) 234: lab introduction, then time to work through the lab together
+* Sessions are recorded for students who cannot attend
+* Labs are due the following week
 
-See [weekly workflow document](resources/students/student_weekly_workflow.md) in Resources section for additional information
+The syllabus has the schedule and policies. The [weekly workflow page](resources/students/student_weekly_workflow.md) has the steps for getting a lab, turning it in and reading feedback.
 
 ### [Final Project](resources/project/README.md)
 * Students propose, refine, perform and present independent or group projects
@@ -105,7 +100,7 @@ Also, the tools and methods outlined here will work for many problems, but may n
 
 ## Acknowledgements
 Many individuals have contributed to the content and infrastructure development required for this course:
-* First and foremost, the brave GDA students who enrolled in this course duing winter 2019 and winter 2020 provided critical feedback, suggestions and often elegant solutions to challenging problems
+* First and foremost, the brave GDA students who enrolled in this course during winter 2019 and winter 2020 provided critical feedback, suggestions and often elegant solutions to challenging problems
 * Scott Henderson (UW eScience/ESS) for leading the Jupyterhub image preparation, JupyterBook, and Github CI setup and configuration
 * Chris Land (UW-IT) and Scott Henderson (UW eScience/ESS) provided Jupyterhub configuration and support during the 2020 UW-IT Jupyterhub Pilot offering
 * Amanda Tan (UW eScience) provided Jupyterhub configuration and support during 2019

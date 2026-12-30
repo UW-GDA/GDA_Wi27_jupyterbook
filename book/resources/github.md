@@ -82,18 +82,18 @@ git checkout -d newbranch
 ```
 
 ## Jupyterbook
-There is a rendered version of the Jupyterbook on the course website: https://gda-wi27-jupyterbook.readthedocs.io. These html pages are automatically generated from the content (mostly markdown files and Jupyter notebooks) in a Github repository: https://github.com/UW-GDA/jupyterbook. The notebooks can be explored interactively, but you will need a local copy on the hub.
+There is a rendered version of the Jupyterbook on the course website: https://gda-wi27-jupyterbook.readthedocs.io. These html pages are automatically generated from the content (mostly markdown files and Jupyter notebooks) in a Github repository: https://github.com/UW-GDA/GDA_Wi27_jupyterbook. The notebooks can be explored interactively, but you will need a local copy on the hub.
 
 On the course Jupyterhub, open a new Terminal and run the following from your home directory:
-`cd ~; git clone https://github.com/UW-GDA/jupyterbook.git`
+`cd ~; git clone https://github.com/UW-GDA/GDA_Wi27_jupyterbook.git`
 
-This will create a new directory `/home/jovyan/jupyterbook` and download all of the latest course material. From the File Browser, you can navigate to `jupyterbook/book/modules/` and then open the notebooks for the lecture/demo to follow along interactively running the same commands.
+This will create a new directory `/home/jovyan/GDA_Wi27_jupyterbook` and download all of the latest course material. From the File Browser, you can navigate to `GDA_Wi27_jupyterbook/book/modules/` and then open the notebooks for the lecture/demo to follow along interactively running the same commands.
 
 Note that there is also a copy of the exercises notebooks in each of these module subdirectories. Please don't use them! Work on the exercises notebooks from your own assignment repository that you cloned.
 
 ### Pulling latest version of the Jupyterbook
 The content of the book will be updated throughout the quarter, including the interactive demo notebooks. To pull the latest versions to your cloned repo on the Jupyterhub:
-1. `cd /home/jovyan/jupyterbook`
+1. `cd /home/jovyan/GDA_Wi27_jupyterbook`
 2. `git status`
     * If you made local changes to the demos in previous weeks (i.e. executing cells), you will see some red text with `modified:` followed by a filename. Unfortunately, your notebook is now different than the main version in the Github repo, so you can't just do a simple `git pull`. 
 3. There are many ways to handle this:
@@ -144,13 +144,3 @@ Settings -> Manage Access - > Invite Teams (Green Button) -> gda_w2020_students,
 Settings -> Options (left menu) -> Danger Zone -> Make public
 
 To check public visibility, you can always sign out of Github and navigate the GDA org https://github.com/UW-GDA/ to see the public repos.
-
-## Assignment Distribution Notes
-See the instructor resources on the weekly workflow for assignment distribution.
-
-### Issues getting assignments
-In both 2019 and 2020 (when we used Github Classroom), during one week, the students went to accept their assignment, and the progress bar froze. Worked for a few students, then majority of class can't get the assignment. Panic ensues.
-Can make starter code visible to the student team, then show them how to Fork
-In dire circumstances, just post the notebook on Slack channel
-A good teaching moment.
-The issue resolves itself within ~24 hours, students can use their fork or clone the assignment repo, then copy working notebook
