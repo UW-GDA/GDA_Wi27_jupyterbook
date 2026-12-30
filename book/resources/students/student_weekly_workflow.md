@@ -3,10 +3,10 @@
 ## Getting Assignments
 1. Join the new Slack channel for the lab
 1. Go to the [UW-GDA organization](https://github.com/UW-GDA) on Github (make sure you are logged in) and find your assignment repository
-    * A private repository is created for you each week. It has the name of the lab with your github username appended (for example, `02_NumPy_Pandas_Matplotlib-username`)
+    * A private repository is created for you each week. It has the name of the lab with your github username appended (for example, `02_Core_Python_Modules-username`)
     * If you don't see your repository, check that you accepted the invitation to join the UW-GDA organization (see [initial setup](student_initial_setup.md)), then post on Slack
 1. Click on your assignment repository
-1. Click the big green Code button and copy the default https URL (something like `https://github.com/UW-GDA/02_NumPy_Pandas_Matplotlib-username.git`)
+1. Click the big green Code button and copy the default https URL (something like `https://github.com/UW-GDA/02_Core_Python_Modules-username.git`)
 1. On the course Jupyterhub, open a new terminal
 1. If you haven't already, I recommend you create a directory called labs (`mkdir labs`) and `cd labs`
 1. Clone your assignment repo: `git clone [paste url]`

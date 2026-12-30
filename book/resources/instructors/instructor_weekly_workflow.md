@@ -3,7 +3,7 @@
 ## Prepare solutions notebook
 * Master notebook with all code, markdown
 * Use a '*_solutions.ipynb' filename
-* Lives in the private solutions repository (`gda_course_YYYY_solutions_admin`), e.g., `modules/02_NumPy_Pandas_Matplotlib/02_lab_solutions.ipynb`. This is the only copy of the lab that is edited by hand.
+* Lives in the private solutions repository (`gda_course_YYYY_solutions_admin`), e.g., `modules/02_Core_Python_Modules/02_lab_solutions.ipynb`. This is the only copy of the lab that is edited by hand.
 * "The solutions repository" on this page always means this private one. The student-readable `gda_course_YYYY_solutions` only receives copies after grading (see "Post solutions" below).
 * Add cell tags to mark what students should not see (in JupyterLab, cell tags are in the Property Inspector in the right sidebar):
     * `hide_content`: code is replaced with `# STUDENT CODE HERE`, markdown with `**STUDENT WRITTEN RESPONSE HERE**`
@@ -14,7 +14,7 @@
 * The student notebook is generated from the solutions notebook with `create_student_version_from_solutions.py`, in the root of the solutions repository. Don't edit the student notebook by hand: fix the solutions notebook and run the script again.
 * With the solutions repository and this Jupyter Book repository cloned next to each other, from the solutions repository:
     * `python create_student_version_from_solutions.py 02` updates `02_lab_PREVIEW.ipynb` in the Jupyter Book
-    * `python create_student_version_from_solutions.py 02 --template ../02_NumPy_Pandas_Matplotlib` also writes `02_lab.ipynb` and the example images it shows to a clone of the starter code repository (see below)
+    * `python create_student_version_from_solutions.py 02 --template ../02_Core_Python_Modules` also writes `02_lab.ipynb` and the example images it shows to a clone of the starter code repository (see below)
     * `python create_student_version_from_solutions.py all --check` lists the student notebooks that are out of date, without writing anything
 * Commit and push the updated preview in the Jupyter Book
 * `./publish_labs.sh 02` (also in the solutions repository) does all of the above in one step: it regenerates the student notebook, then commits and pushes the preview in the Jupyter Book and the notebook in the starter code repository
@@ -24,7 +24,7 @@
 ## Prepare a new "starter code" repository in the GDA organization
 1. Click green "New" button to create new repo
 1. Fill in details:
-    * Repository name: 02_NumPy_Pandas_Matplotlib. Use exactly the name of the lab's folder under `modules/` in the solutions repository: that is how the "Publish labs" action finds the starter code repository. (A different name can be listed in a `template_repos.txt` file in the solutions repository, one `NN name` pair per line.)
+    * Repository name: 02_Core_Python_Modules. Use exactly the name of the lab's folder under `modules/` in the solutions repository: that is how the "Publish labs" action finds the starter code repository. (A different name can be listed in a `template_repos.txt` file in the solutions repository, one `NN name` pair per line.)
     * Private 
     * Initialize with README.md
     * Add .gitignore for Python
@@ -38,9 +38,9 @@
 See "Assignment distribution" in the [initial setup](instructor_initial_setup.md) for the one-time setup of the `distribute_lab.py` script and the roster.
 
 1. Make sure new students have been invited to the organization and the student team (the script creates a repository for each member of the student team, and lists the students who have not accepted their invitation yet)
-1. Check what will be created: `python distribute_lab.py create 02_NumPy_Pandas_Matplotlib --student-team gda_wYYYY_students --admin-team gda_wYYYY_admin --dry-run`
-1. Create the repositories: `python distribute_lab.py create 02_NumPy_Pandas_Matplotlib --student-team gda_wYYYY_students --admin-team gda_wYYYY_admin`
-    * For each student, this creates a private repository `02_NumPy_Pandas_Matplotlib-username` from the starter code, gives the student write access, adds a `feedback` branch that marks the starting point of the assignment, and opens a "Feedback" pull request
+1. Check what will be created: `python distribute_lab.py create 02_Core_Python_Modules --student-team gda_wYYYY_students --admin-team gda_wYYYY_admin --dry-run`
+1. Create the repositories: `python distribute_lab.py create 02_Core_Python_Modules --student-team gda_wYYYY_students --admin-team gda_wYYYY_admin`
+    * For each student, this creates a private repository `02_Core_Python_Modules-username` from the starter code, gives the student write access, adds a `feedback` branch that marks the starting point of the assignment, and opens a "Feedback" pull request
     * The Feedback pull request compares the student's work (default branch) to the starting point (`feedback` branch), and updates every time the student pushes. To open it in a new repository, the script first adds a "Start of assignment" commit that changes no files.
     * `--admin-team` gives the instructor team write access to each repository, so TAs can review and help without being owners of the Github Organization
     * Run the same command again after late adds accept their invitation: students who already have a repository are skipped. To create repositories for a few students only, give a roster file in place of `--student-team`
@@ -50,11 +50,11 @@ See "Assignment distribution" in the [initial setup](instructor_initial_setup.md
 ## Create Canvas assignment
 #### First Week
 * Type: Assignment
-* Name: 02_NumPy_Pandas_Matplotlib
+* Name: 02_Core_Python_Modules
 * Due: midnight on the following Friday
 * Points: 20
 * More Options:
-> Find your assignment repository (`02_NumPy_Pandas_Matplotlib-username`) in the UW-GDA organization: https://github.com/UW-GDA. When completed, submit the url to your repo here on canvas.
+> Find your assignment repository (`02_Core_Python_Modules-username`) in the UW-GDA organization: https://github.com/UW-GDA. When completed, submit the url to your repo here on canvas.
     * Submission Type: Online, Website URL
 * Save and Publish
 
@@ -65,7 +65,7 @@ See "Assignment distribution" in the [initial setup](instructor_initial_setup.md
     * Update Due Date
 
 ## Post to Slack
-* Create new channel: 02_NumPy_Pandas_Matplotlib
+* Create new channel: 02_Core_Python_Modules
 * Let students know their assignment repositories are ready in the Github Organization
 * Post link to Canvas assignment for submission
 
@@ -73,7 +73,7 @@ See "Assignment distribution" in the [initial setup](instructor_initial_setup.md
 * If you discover errors or need to update the assignment materials after distribution...
 * Can be messy with Jupyter notebooks, after students start modifying the assignment notebook, especially if they are new to git
 * If updates are absolutely needed, students can do the following:
-    * `git remote add upstream https://github.com/UW-GDA/02_NumPy_Pandas_Matplotlib`
+    * `git remote add upstream https://github.com/UW-GDA/02_Core_Python_Modules`
     * `git pull upstream master`
 
 ## Teach it!
@@ -99,7 +99,7 @@ During class:
 ### Github
 * Every student repository already has a "Feedback" pull request, opened when the repository was created
 * If one is missing (e.g., the create command was interrupted), this opens it in every repository that does not have one:
-    * `python distribute_lab.py feedback 02_NumPy_Pandas_Matplotlib --student-team gda_wYYYY_students`
+    * `python distribute_lab.py feedback 02_Core_Python_Modules --student-team gda_wYYYY_students`
     * Add `--admin-team gda_wYYYY_admin` to also give the instructor team access to repositories that were created without it
 * To do the same by hand for a single repository:
     * If feedback branch does not exist:
@@ -138,8 +138,8 @@ After a lab is graded, copy its folder from the private solutions repository to 
 ```
 cd gda_course_YYYY_solutions
 git pull
-rsync -a --exclude .ipynb_checkpoints ../gda_course_YYYY_solutions_admin/modules/02_NumPy_Pandas_Matplotlib modules/
-git add modules/02_NumPy_Pandas_Matplotlib
+rsync -a --exclude .ipynb_checkpoints ../gda_course_YYYY_solutions_admin/modules/02_Core_Python_Modules modules/
+git add modules/02_Core_Python_Modules
 git commit -m "Add lab 02 solutions"
 git push
 ```

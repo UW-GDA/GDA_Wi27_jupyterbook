@@ -30,9 +30,9 @@ To work on a few students only, give create or feedback a roster instead.
 Examples:
 
   python distribute_lab.py invite roster.csv --student-team gda_w2027_students
-  python distribute_lab.py create 02_NumPy_Pandas_Matplotlib --student-team gda_w2027_students --admin-team gda_w2027_admin
-  python distribute_lab.py feedback 02_NumPy_Pandas_Matplotlib --student-team gda_w2027_students
-  python distribute_lab.py create 02_NumPy_Pandas_Matplotlib late_adds.txt --admin-team gda_w2027_admin
+  python distribute_lab.py create 02_Core_Python_Modules --student-team gda_w2027_students --admin-team gda_w2027_admin
+  python distribute_lab.py feedback 02_Core_Python_Modules --student-team gda_w2027_students
+  python distribute_lab.py create 02_Core_Python_Modules late_adds.txt --admin-team gda_w2027_admin
 
 Add --dry-run to any command to print what would be done without changing anything.
 Every command is safe to run again: steps that are already done are skipped.

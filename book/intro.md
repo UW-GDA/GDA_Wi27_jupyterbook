@@ -37,14 +37,14 @@ This course explores geospatial data processing, analysis, interpretation, and v
 The course is organized into 10 week-long modules. Each module contains background reading assignments and Jupyter notebooks with introduction, demo, and lab exercises. The material builds on content and datasets from previous weeks.
 
 1. [Introduction - Github and Python](modules/01_Github_Python/01_prep.md)
-2. [Core python modules - Numpy, Pandas, and Matplotlib](modules/02_NumPy_Pandas_Matplotlib/02_prep.md)
-3. [Vector 1 - Vector IO, CRS, projections & distortion](modules/03_Vector1_Geopandas_CRS_Proj/03_prep.md)
+2. [Core python modules - Numpy, Pandas, and Matplotlib](modules/02_Core_Python_Modules/02_prep.md)
+3. [Vector 1 - Vector IO, CRS, projections & distortion](modules/03_Vector1/03_prep.md)
 4. [Raster 1 - Raster IO, basic properties, visualization, sampling, band math](modules/04_Raster1/04_prep.md)
 5. [Vector 2 - Geometric operations, spatial joins, and visualization](modules/05_Vector2/05_prep.md)
 6. [Raster 2 - Reprojection, clipping, spatial aggregation, zonal stats](modules/06_Raster2/06_prep.md)
 7. [NDarrays - Raster time series analysis, temporal aggregation, regression in time, PCA/EOF analysis](modules/07_NDarray/07_prep.md)
 8. [Geostatistics - spatiotemporal analysis, spatial autocorrelation, interpolation](modules/08_Geostatistics/08_prep.md)
-9. [Advanced workflows - Geospatial software design, APIs, STAC, dask, shell scripting, and more!](modules/09_Advanced_workflows/09_prep.md)
+9. [Advanced workflows - Geospatial software design, APIs, STAC, dask, shell scripting, and more!](modules/09_Advanced_Workflows/09_prep.md)
 10. [Managing environments - Conda and migrating off the course Jupyterhub](modules/10_Managing_environments/10_prep.md)
 
 

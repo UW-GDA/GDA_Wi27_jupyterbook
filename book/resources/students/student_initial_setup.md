@@ -10,7 +10,7 @@
     * If all of this is new, don’t worry, we will walk through basic workflows during the first lecture/lab, and you will become more familiar in the coming weeks.
 3. Enter your Github username in the background questionnaire, then accept the invitation to join the UW-GDA organization
     * After you submit the questionnaire, Github will email you an invitation to join the [UW-GDA organization](https://github.com/UW-GDA). You can also accept it by visiting https://github.com/UW-GDA while logged in.
-    * Each week, a private repository for the lab assignment will be created for you in this organization, with your username appended (for example, `02_Python_Core_Packages-username`)
+    * Each week, a private repository for the lab assignment will be created for you in this organization, with your username appended (for example, `02_Core_Python_Modules-username`)
 4. Log on to the [course Jupyterhub](https://jupyter.rttl.uw.edu/2027-winter-cee-467-a) with your UW NetID
     * This is the computing environment we will use for the quarter
     * We will review this interface during lab, but feel free to start exploring

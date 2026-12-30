@@ -9,7 +9,7 @@ Everything lives in the [UW-GDA](https://github.com/UW-GDA) Github Organization.
 | --- | --- | --- |
 | `gda_course_YYYY_solutions_admin` | admin team | The completed lab notebooks (`modules/NN_Name/NN_lab_solutions.ipynb`), the scripts that generate and publish the student versions, and `hub_test.py`. The only place labs are edited. |
 | `GDA_WiYY_jupyterbook` | public | This Jupyter Book: pages, demo notebooks, and a read-only preview of each lab (`NN_lab_PREVIEW.ipynb`) |
-| Starter code repositories, one per lab (e.g., `02_NumPy_Pandas_Matplotlib`) | admin team | The student version of the lab and its data. Template for the student repositories. Reused from year to year. |
+| Starter code repositories, one per lab (e.g., `02_Core_Python_Modules`) | admin team | The student version of the lab and its data. Template for the student repositories. Reused from year to year. |
 | `NN_Name-username` | one student and the admin team | The student's private copy of a starter code repository |
 | `gda_course_YYYY_solutions` | admin team and student team | Solutions, released one lab at a time after grading |
 | [`uwgda-image-living`](https://github.com/UW-GDA/uwgda-image-living) | public | The Jupyterhub image (see its README for how to change and release it) |
@@ -85,7 +85,7 @@ There are two. Students must never get access to the first one.
 ## Assignment distribution
 *Note: Through 2026 we used Github Classroom for this. Github retired Github Classroom on August 28, 2026.*
 
-Each week, every student gets a private copy of a "starter code" repository in the Github Organization, named with their username appended (e.g., `02_Python_Core_Packages-username`). The script [`distribute_lab.py`](https://github.com/UW-GDA/GDA_Wi27_jupyterbook/blob/main/book/resources/instructors/distribute_lab.py) creates these repositories, along with the "Feedback" pull requests used for grading. See the [weekly workflow](instructor_weekly_workflow.md) for how it is used each week.
+Each week, every student gets a private copy of a "starter code" repository in the Github Organization, named with their username appended (e.g., `02_Core_Python_Modules-username`). The script [`distribute_lab.py`](https://github.com/UW-GDA/GDA_Wi27_jupyterbook/blob/main/book/resources/instructors/distribute_lab.py) creates these repositories, along with the "Feedback" pull requests used for grading. See the [weekly workflow](instructor_weekly_workflow.md) for how it is used each week.
 
 1. Install the [Github CLI](https://cli.github.com) on your own computer and log in with `gh auth login`, using an account that is an owner of the Github Organization
     * The login needs permission to manage the organization: check with `gh auth status` that the token scopes include `admin:org`, and add it with `gh auth refresh -s admin:org` if not
