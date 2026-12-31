@@ -9,6 +9,11 @@ Please quickly read through this entire document once, then go back and start ta
 ## Overview
 This week is our final “flip the classroom” situation with longer interactive reading assignments, yay!! Before class, you will be responsible for reviewing material from external resources. During lecture/lab, we will briefly review some of this material, do some interactive demos, discuss questions and clarify concepts as a class, and then collaboratively work on some problems/exercises to help solidify the concepts.
 
+This week in class:
+* Monday: [NumPy and pandas demo](02_demo_numpy_pandas.ipynb), NumPy half
+* Wednesday: pandas half, then the [Matplotlib demo](02_demo_matplotlib.ipynb)
+* Friday lab: start Lab 2 together
+
 ## Reading and Tutorials
 This week we are reviewing core Python modules: NumPy, Pandas, and Matplotlib. These are essential for the rest of the course and future data science endeavors (geospatial and otherwise). Most of the geospatial modules we use are built on these packages, so you must be comfortable with the underlying functionality. This review will ensure that we have a common baseline and set of references moving forward. **If you are relatively new to Python and these modules, it is critical that you spend extra time with self-study this week.**
 
