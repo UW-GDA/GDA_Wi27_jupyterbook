@@ -26,9 +26,8 @@ Clone Jake VanderPlas' [Python Data Science Handbook](https://github.com/jakevdp
 
 **If these packages are new to you**, also do `02.01`, `02.05`, `02.07`, `03.04`, `04.01` and `04.07`. Everything else in chapters 2-4 is optional reference.
 
-**Three things that will trip you up.** The book was written for older versions of these packages:
+**Two things that will trip you up.** The book was written for older versions of these packages:
    * Many notebooks start with `plt.style.use('seaborn-whitegrid')` or `plt.style.use('seaborn-white')`, which fails now, and then later cells fail because the imports in that cell never ran. Change the name to `'seaborn-v0_8-whitegrid'` or `'seaborn-v0_8-white'` and run the cell again.
-   * In `02.06`, the rainfall example needs a package that is not on our Jupyterhub, so those cells fail. Read them and keep going; the rest of the notebook works.
    * A few other cells fail because a function was renamed or removed. If a cell errors and the fix isn't obvious in a minute, read it and move on. Bring the interesting ones to class.
 
 ### (Optional) Official Quickstart/Doc
