@@ -10,8 +10,8 @@ Please quickly read through this entire document once, then go back and start ta
 This week is our final “flip the classroom” situation with longer interactive reading assignments, yay!! Before class, you will be responsible for reviewing material from external resources. During lecture/lab, we will briefly review some of this material, do some interactive demos, discuss questions and clarify concepts as a class, and then collaboratively work on some problems/exercises to help solidify the concepts.
 
 This week in class:
-* Monday: [NumPy and pandas demo](02_demo_numpy_pandas.ipynb), NumPy half
-* Wednesday: pandas half, then the [Matplotlib demo](02_demo_matplotlib.ipynb)
+* Monday: [NumPy and pandas demo](02_demo_numpy_pandas.ipynb), from NumPy arrays through reading a table with pandas
+* Wednesday: the rest of the pandas demo, then the [Matplotlib demo](02_demo_matplotlib.ipynb)
 * Friday lab: start Lab 2 together
 
 ## Reading and Tutorials
